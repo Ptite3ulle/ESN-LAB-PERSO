@@ -1,0 +1,54 @@
+{
+  "projet": "Projet J3 - Systemes et reseaux",
+  "auteur": "Benoit CARRIC",
+  "domaine": "esnlab.local",
+  "tests": [
+    {
+      "nom": "Boot et etat des VM",
+      "attendu": "PASS",
+      "preuves": [
+        "evidence/VMware/01_VMware_Lab.png",
+        "evidence/VMware/06_DC01_Snapshot.png",
+        "evidence/VMware/07_FILE01_Snapshot.png",
+        "evidence/VMware/08_CLIENT01_Snapshot.png"
+      ]
+    },
+    {
+      "nom": "DNS domaine et enregistrements SRV",
+      "attendu": "PASS",
+      "preuves": [
+        "evidence/VMware/09_DC01_DNS_SRV.png"
+      ]
+    },
+    {
+      "nom": "Bail DHCP coherent",
+      "attendu": "PASS",
+      "preuves": [
+        "evidence/VMware/12_DC01_DHCP.png",
+        "evidence/VMware/13_CLIENT01_DHCP.png"
+      ]
+    },
+    {
+      "nom": "Routage inter-VLAN",
+      "attendu": "PASS",
+      "preuves": [
+        "evidence/PacketTracer/03 - CTRL - R1.png",
+        "evidence/PacketTracer/04 - CTRL - PC CLIENT - PING.png"
+      ]
+    },
+    {
+      "nom": "Alice acces partage Compta",
+      "attendu": "PASS",
+      "preuves": [
+        "evidence/VMware/22_Alice_PASS.png"
+      ]
+    },
+    {
+      "nom": "Bob acces partage Compta",
+      "attendu": "DENY",
+      "preuves": [
+        "evidence/VMware/23_Bob_DENY.png"
+      ]
+    }
+  ]
+}
