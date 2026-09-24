@@ -1,4 +1,4 @@
-# Projet J3 - Systèmes et Réseaux
+# Projet J3 (ESN-LAB-PERSO) - Systèmes et Réseaux
 
 **Auteur : Benoît CARRIC**  
 **Formation : B3 SRC 2026-2027 - Sup de Vinci**
