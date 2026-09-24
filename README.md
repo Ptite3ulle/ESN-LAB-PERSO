@@ -33,6 +33,14 @@ Le but est de mettre en place et de vérifier une petite infrastructure système
 
 Les captures utilisées pour les vérifications sont stockées dans le dossier `evidence`.
 
+### Légende des résultats
+
+![PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen) Test conforme à l'attendu
+
+![DENY](https://img.shields.io/badge/R%C3%A9sultat-DENY-brightgreen) Refus attendu et correctement appliqué
+
+![ECHEC](https://img.shields.io/badge/R%C3%A9sultat-ECHEC-red) Problème détecté
+
 ---
 
 # 1. Partie VMware
@@ -104,7 +112,7 @@ Des snapshots ont été conservés pour pouvoir revenir à un état connu en cas
   <img src="evidence/VMware/08_CLIENT01_Snapshot.png" alt="Snapshot CLIENT01" width="850">
 </p>
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -135,7 +143,7 @@ Le domaine `esnlab.local` est correctement résolu et DC01 est bien trouvé comm
   <img src="evidence/VMware/24_CLIENT01_Reseau_DNS.png" alt="DNS CLIENT01" width="850">
 </p>
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -175,7 +183,7 @@ DL_Partage_Compta_RW
 
 Alice appartient à `GG_Compta` et `GG_Compta` appartient au groupe local utilisé pour les droits du partage.
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -206,7 +214,7 @@ Domaine     : esnlab.local
 
 CLIENT01 reçoit bien une adresse IP, la passerelle et le DNS prévus.
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -230,7 +238,7 @@ nltest /dsgetdc:esnlab.local
   <img src="evidence/VMware/24_CLIENT01_Reseau_DNS.png" alt="CLIENT01 réseau DNS" width="850">
 </p>
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -261,7 +269,7 @@ FILE01 héberge les partages :
   <img src="evidence/VMware/17_FILE01_Droits.png" alt="Droits NTFS" width="850">
 </p>
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -296,7 +304,7 @@ gpresult /r
   <img src="evidence/VMware/21_CLIENT01_Lecteur_P.png" alt="Lecteur P" width="850">
 </p>
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -315,7 +323,7 @@ echo Test Alice > \\FILE01\Compta\preuve_alice.txt
   <img src="evidence/VMware/22_Alice_PASS.png" alt="Alice PASS" width="850">
 </p>
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -339,7 +347,9 @@ dir \\FILE01\Compta
   <img src="evidence/VMware/23_Bob_DENY.png" alt="Bob DENY" width="850">
 </p>
 
-**Résultat : DENY**
+![Résultat DENY](https://img.shields.io/badge/R%C3%A9sultat-DENY-brightgreen)
+
+Le refus est le résultat attendu pour Bob.
 
 ---
 
@@ -371,7 +381,7 @@ show interfaces trunk
 
 Le port utilisateur est dans le VLAN 10 et le trunk transporte les VLAN 10 et 20.
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -390,7 +400,7 @@ show interfaces trunk
 
 SW2 transporte les VLAN 10 et 20 entre SW1 et R1.
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -407,9 +417,14 @@ show ip route
   <img src="evidence/PacketTracer/03%20-%20CTRL%20-%20R1.png" alt="R1" width="850">
 </p>
 
-Les deux réseaux apparaissent comme directement connectés sur R1.
+Les réseaux suivants apparaissent comme directement connectés sur R1 :
 
-**Résultat : PASS**
+```text
+192.168.2.0/25
+192.168.2.128/25
+```
+
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -429,7 +444,7 @@ ping 192.168.2.140
 
 Les trois tests fonctionnent sans perte de paquets.
 
-**Résultat : PASS**
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
@@ -458,12 +473,14 @@ Ils permettent de garder une trace de l'état réseau relevé pendant le projet.
 
 | Test | Attendu | Résultat |
 |---|---|---|
-| Boot / état des VM | PASS | PASS |
-| DNS domaine / SRV | PASS | PASS |
-| Bail DHCP cohérent | PASS | PASS |
-| Routage inter-VLAN | PASS | PASS |
-| Alice vers Compta | PASS | PASS |
-| Bob vers Compta | DENY | DENY |
+| Boot / état des VM | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| DNS domaine / SRV | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Bail DHCP cohérent | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Routage inter-VLAN | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Alice vers Compta | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Bob vers Compta | DENY | ![DENY](https://img.shields.io/badge/DENY-brightgreen) |
+
+Le `DENY` de Bob est conforme au résultat attendu.
 
 ---
 
@@ -473,16 +490,16 @@ Le fichier `evidence.json` contient la liste des principales preuves utilisées 
 
 Le script `check_evidence.py` vérifie que les fichiers déclarés sont bien présents dans le dépôt.
 
-## Lancer le script
+## Lancer le script en local
 
-Après avoir cloné le dépôt :
+Cloner le dépôt :
 
 ```powershell
 git clone https://github.com/Ptite3ulle/ESN-LAB-PERSO.git
 cd ESN-LAB-PERSO
 ```
 
-Lancer :
+Lancer le contrôle :
 
 ```powershell
 py check_evidence.py
@@ -501,13 +518,18 @@ Exemple de résultat :
 Toutes les preuves sont presentes et les verdicts sont coherents.
 ```
 
-En cas de fichier absent, le script signale la preuve manquante et retourne un échec.
+Si une preuve est absente :
+
+```text
+[MANQUANT] chemin/vers/la/preuve
+=== RESULTAT : ECHEC ===
+```
 
 ---
 
 ## Vérification avec GitHub Actions
 
-Le script peut aussi être lancé depuis GitHub.
+La vérification peut aussi être lancée directement depuis GitHub.
 
 Dans le dépôt :
 
@@ -517,13 +539,13 @@ Actions
 > Run workflow
 ```
 
-Le workflow exécute automatiquement :
+Le workflow exécute :
 
 ```text
 python check_evidence.py
 ```
 
-Il est également lancé lors d'une modification des preuves, de `evidence.json` ou du script Python sur la branche `main`.
+Le contrôle est également lancé automatiquement lors d'une modification des preuves, de `evidence.json` ou de `check_evidence.py` sur la branche `main`.
 
 ---
 
@@ -535,18 +557,18 @@ Les rapports complets sont disponibles dans le dossier `rapports`.
 
 [Ouvrir ou télécharger le rapport Packet Tracer](rapports/01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf)
 
-Ce rapport reprend :
+Contenu :
 
-- les VLAN
-- les trunks
-- le routage inter-VLAN
-- les tests de connectivité
+- VLAN 10 et VLAN 20
+- trunks
+- routage inter-VLAN
+- tests de connectivité
 
 ## Rapport VMware
 
 [Ouvrir ou télécharger le rapport VMware](rapports/02_-_Benoit_CARRIC_Rapport_VMware.pdf)
 
-Ce rapport reprend :
+Contenu :
 
 - VMware
 - Active Directory
@@ -583,6 +605,31 @@ ESN-LAB-PERSO
     |-- PacketTracer
     `-- VMware
 ```
+
+---
+
+# 15. Résultat du projet
+
+Les différents contrôles réalisés permettent de vérifier :
+
+- le fonctionnement des VM
+- les snapshots
+- Active Directory
+- DNS
+- DHCP
+- la GPO
+- les partages SMB
+- les droits NTFS
+- la méthode AGDLP
+- les VLAN
+- les trunks
+- le routage inter-VLAN
+- l'accès autorisé pour Alice
+- le refus d'accès pour Bob
+
+Les preuves restent disponibles dans le dépôt et peuvent être contrôlées avec `check_evidence.py`.
+
+![Résultat PASS](https://img.shields.io/badge/RESULTAT%20GLOBAL-PASS-brightgreen)
 
 ---
 
