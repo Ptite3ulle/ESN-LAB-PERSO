@@ -1,0 +1,96 @@
+﻿
+Configuration IP de Windows
+
+   Nom de l'hôte . . . . . . . . . . : AMINOUCybersecu
+   Suffixe DNS principal . . . . . . : 
+   Type de noeud. . . . . . . . . .  : Hybride
+   Routage IP activé . . . . . . . . : Non
+   Proxy WINS activé . . . . . . . . : Non
+
+Carte Ethernet Ethernet :
+
+   Suffixe DNS propre à la connexion. . . : 
+   Description. . . . . . . . . . . . . . : VirtualBox Host-Only Ethernet Adapter
+   Adresse physique . . . . . . . . . . . : 0A-00-27-00-00-12
+   DHCP activé. . . . . . . . . . . . . . : Oui
+   Configuration automatique activée. . . : Oui
+   Adresse IPv6 de liaison locale. . . . .: fe80::805a:6508:c89b:97b7%18(préféré) 
+   Adresse d'autoconfiguration IPv4 . . . : 169.254.210.13(préféré) 
+   Masque de sous-réseau. . . . . . . . . : 255.255.0.0
+   Passerelle par défaut. . . . . . . . . : 
+   IAID DHCPv6 . . . . . . . . . . . : 738852903
+   DUID de client DHCPv6. . . . . . . . : 00-01-00-01-2E-5E-85-FF-C8-CB-9E-AE-27-57
+   NetBIOS sur Tcpip. . . . . . . . . . . : Activé
+
+Carte réseau sans fil Connexion au réseau local* 8 :
+
+   Statut du média. . . . . . . . . . . . : Média déconnecté
+   Suffixe DNS propre à la connexion. . . : 
+   Description. . . . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter
+   Adresse physique . . . . . . . . . . . : C8-CB-9E-AE-27-58
+   DHCP activé. . . . . . . . . . . . . . : Oui
+   Configuration automatique activée. . . : Oui
+
+Carte réseau sans fil Connexion au réseau local* 10 :
+
+   Statut du média. . . . . . . . . . . . : Média déconnecté
+   Suffixe DNS propre à la connexion. . . : 
+   Description. . . . . . . . . . . . . . : Microsoft Wi-Fi Direct Virtual Adapter #2
+   Adresse physique . . . . . . . . . . . : CA-CB-9E-AE-27-57
+   DHCP activé. . . . . . . . . . . . . . : Oui
+   Configuration automatique activée. . . : Oui
+
+Carte Ethernet VMware Network Adapter VMnet1 :
+
+   Suffixe DNS propre à la connexion. . . : 
+   Description. . . . . . . . . . . . . . : VMware Virtual Ethernet Adapter for VMnet1
+   Adresse physique . . . . . . . . . . . : 00-50-56-C0-00-01
+   DHCP activé. . . . . . . . . . . . . . : Non
+   Configuration automatique activée. . . : Oui
+   Adresse IPv6 de liaison locale. . . . .: fe80::2dce:a2c1:aae6:d572%12(préféré) 
+   Adresse IPv4. . . . . . . . . . . . . .: 192.168.159.1(préféré) 
+   Masque de sous-réseau. . . . . . . . . : 255.255.255.0
+   Passerelle par défaut. . . . . . . . . : 
+   IAID DHCPv6 . . . . . . . . . . . : 201347158
+   DUID de client DHCPv6. . . . . . . . : 00-01-00-01-2E-5E-85-FF-C8-CB-9E-AE-27-57
+   NetBIOS sur Tcpip. . . . . . . . . . . : Activé
+
+Carte Ethernet VMware Network Adapter VMnet8 :
+
+   Suffixe DNS propre à la connexion. . . : 
+   Description. . . . . . . . . . . . . . : VMware Virtual Ethernet Adapter for VMnet8
+   Adresse physique . . . . . . . . . . . : 00-50-56-C0-00-08
+   DHCP activé. . . . . . . . . . . . . . : Non
+   Configuration automatique activée. . . : Oui
+   Adresse IPv6 de liaison locale. . . . .: fe80::654b:e5b2:4bd5:6902%8(préféré) 
+   Adresse IPv4. . . . . . . . . . . . . .: 192.168.2.1(préféré) 
+   Masque de sous-réseau. . . . . . . . . : 255.255.255.0
+   Passerelle par défaut. . . . . . . . . : 
+   IAID DHCPv6 . . . . . . . . . . . : 234901590
+   DUID de client DHCPv6. . . . . . . . : 00-01-00-01-2E-5E-85-FF-C8-CB-9E-AE-27-57
+   NetBIOS sur Tcpip. . . . . . . . . . . : Activé
+
+Carte réseau sans fil Wi-Fi :
+
+   Suffixe DNS propre à la connexion. . . : 
+   Description. . . . . . . . . . . . . . : Intel(R) Wi-Fi 6 AX200 160MHz
+   Adresse physique . . . . . . . . . . . : C8-CB-9E-AE-27-57
+   DHCP activé. . . . . . . . . . . . . . : Oui
+   Configuration automatique activée. . . : Oui
+   Adresse IPv6. . . . . . . . . . . . . .: 2a04:cec0:10ee:cc0f:d141:9d22:9180:5163(préféré) 
+   Adresse IPv6 temporaire . . . . . . . .: 2a04:cec0:10ee:cc0f:1931:1579:4156:c674(préféré) 
+   Adresse IPv6 de liaison locale. . . . .: fe80::8a72:885:4984:1bff%4(préféré) 
+   Adresse IPv4. . . . . . . . . . . . . .: 172.20.10.4(préféré) 
+   Masque de sous-réseau. . . . . . . . . : 255.255.255.240
+   Bail obtenu. . . . . . . . . . . . . . : lundi 21 septembre 2026 11:33:17
+   Bail expirant. . . . . . . . . . . . . : lundi 21 septembre 2026 16:30:44
+   Passerelle par défaut. . . . . . . . . : fe80::ec0d:51ff:fe3f:1464%4
+	                               172.20.10.1
+   Serveur DHCP . . . . . . . . . . . . . : 172.20.10.1
+   IAID DHCPv6 . . . . . . . . . . . : 331926430
+   DUID de client DHCPv6. . . . . . . . : 00-01-00-01-2E-5E-85-FF-C8-CB-9E-AE-27-57
+   Serveurs DNS. . .  . . . . . . . . . . : 2606:4700:4700::1111
+	                               2001:4860:4860::8888
+	                               1.1.1.1
+	                               8.8.8.8
+   NetBIOS sur Tcpip. . . . . . . . . . . : Activé

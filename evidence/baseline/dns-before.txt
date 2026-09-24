@@ -1,0 +1,19 @@
+﻿
+InterfaceAlias               InterfaceIndex AddressFamily ServerAddresses                                       
+--------------               -------------- ------------- ---------------                                       
+Ethernet                                 18 IPv4          {}                                                    
+Ethernet                                 18 IPv6          {fec0:0:0:ffff::1, fec0:0:0:ffff::2, fec0:0:0:ffff::3}
+Connexion au réseau local* 8              3 IPv4          {}                                                    
+Connexion au réseau local* 8              3 IPv6          {fec0:0:0:ffff::1, fec0:0:0:ffff::2, fec0:0:0:ffff::3}
+Connexion au réseau loc...10             17 IPv4          {}                                                    
+Connexion au réseau loc...10             17 IPv6          {fec0:0:0:ffff::1, fec0:0:0:ffff::2, fec0:0:0:ffff::3}
+VMware Network Adapter V...1             12 IPv4          {}                                                    
+VMware Network Adapter V...1             12 IPv6          {fec0:0:0:ffff::1, fec0:0:0:ffff::2, fec0:0:0:ffff::3}
+VMware Network Adapter V...8              8 IPv4          {}                                                    
+VMware Network Adapter V...8              8 IPv6          {fec0:0:0:ffff::1, fec0:0:0:ffff::2, fec0:0:0:ffff::3}
+Wi-Fi                                     4 IPv4          {1.1.1.1, 8.8.8.8}                                    
+Wi-Fi                                     4 IPv6          {2606:4700:4700::1111, 2001:4860:4860::8888}          
+Loopback Pseudo-Interface 1               1 IPv4          {}                                                    
+Loopback Pseudo-Interface 1               1 IPv6          {fec0:0:0:ffff::1, fec0:0:0:ffff::2, fec0:0:0:ffff::3}
+
+
