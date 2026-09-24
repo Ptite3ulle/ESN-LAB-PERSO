@@ -1,13 +1,21 @@
-# Projet J3 (ESN-LAB-PERSO) - Systèmes et Réseaux
+<div align="center">
 
-**Auteur : Benoît CARRIC**  
-**Formation : B3 SRC 2026-2027 - Sup de Vinci**
+# Projet J3 — ESN-LAB-PERSO
+
+### Validation d'une maquette Systèmes & Réseaux
+
+**Benoît CARRIC**  
+**B3 SRC 2026-2027 — Sup de Vinci**
+
+[![Vérification des preuves](https://github.com/Ptite3ulle/ESN-LAB-PERSO/actions/workflows/check-evidence.yml/badge.svg)](https://github.com/Ptite3ulle/ESN-LAB-PERSO/actions/workflows/check-evidence.yml)
+
+</div>
 
 ---
 
 ## Objectif
 
-Validation d'une maquette systèmes et réseaux comprenant :
+Ce dépôt présente la validation d'une maquette systèmes et réseaux comprenant :
 
 - Active Directory
 - DNS
@@ -18,21 +26,22 @@ Validation d'une maquette systèmes et réseaux comprenant :
 - trunks 802.1Q
 - routage inter-VLAN
 - validation par preuves
+- contrôle automatique des preuves avec Python
 
-Les configurations sont vérifiées par des commandes, des tests de connectivité et des captures stockées dans le dossier `evidence/`.
+Les captures utilisées pour les validations sont conservées dans le dossier `evidence/`.
 
 ---
 
-# 1. Infrastructure systèmes - VMware
+# 1. Architecture VMware
 
-## Architecture
+## Infrastructure
 
-| Équipement | Rôle | Adresse |
+| Équipement | Rôle | Configuration |
 |---|---|---|
-| pfSense | Passerelle du lab | 192.168.10.1/24 |
+| pfSense | Passerelle du lab | LAN 192.168.10.1/24 |
 | DC01 | AD DS / DNS / DHCP | 192.168.10.10/24 |
 | FILE01 | Serveur SMB | 192.168.10.20/24 |
-| CLIENT01 | Poste client domaine | DHCP |
+| CLIENT01 | Poste client | DHCP / domaine esnlab.local |
 
 Domaine Active Directory :
 
@@ -40,37 +49,49 @@ Domaine Active Directory :
 esnlab.local
 ```
 
-Vue générale du lab VMware :
+Les machines Windows utilisent le LAN Segment VMware `Projet J3`.
 
-![Lab VMware](evidence/VMware/01_VMware_Lab.png)
+<div align="center">
+  <img src="evidence/VMware/01_VMware_Lab.png" alt="Vue générale du lab VMware" width="850">
+</div>
 
 ---
 
-## État des machines virtuelles
+## État de référence et snapshots
 
-Les VM Windows utilisent le LAN Segment VMware `Projet J3`.
-
-Les ressources, cartes réseau virtuelles et snapshots permettent de conserver un état de référence et de revenir rapidement à un état connu.
+Les ressources, cartes réseau virtuelles et snapshots permettent de conserver un état connu du lab et de disposer d'un retour arrière.
 
 ### DC01
 
-![Paramètres DC01](evidence/VMware/02_DC01_Parametres_VM.png)
+<div align="center">
+  <img src="evidence/VMware/02_DC01_Parametres_VM.png" alt="Paramètres DC01" width="850">
+</div>
 
 ### FILE01
 
-![Paramètres FILE01](evidence/VMware/03_FILE01_Parametres_VM.png)
+<div align="center">
+  <img src="evidence/VMware/03_FILE01_Parametres_VM.png" alt="Paramètres FILE01" width="850">
+</div>
 
 ### CLIENT01
 
-![Paramètres CLIENT01](evidence/VMware/04_CLIENT01_Parametres_VM.png)
+<div align="center">
+  <img src="evidence/VMware/04_CLIENT01_Parametres_VM.png" alt="Paramètres CLIENT01" width="850">
+</div>
 
-### Snapshots
+### Points de retour
 
-![Snapshot DC01](evidence/VMware/06_DC01_Snapshot.png)
+<div align="center">
+  <img src="evidence/VMware/06_DC01_Snapshot.png" alt="Snapshot DC01" width="850">
+</div>
 
-![Snapshot FILE01](evidence/VMware/07_FILE01_Snapshot.png)
+<div align="center">
+  <img src="evidence/VMware/07_FILE01_Snapshot.png" alt="Snapshot FILE01" width="850">
+</div>
 
-![Snapshot CLIENT01](evidence/VMware/08_CLIENT01_Snapshot.png)
+<div align="center">
+  <img src="evidence/VMware/08_CLIENT01_Snapshot.png" alt="Snapshot CLIENT01" width="850">
+</div>
 
 **Résultat : PASS**
 
@@ -84,13 +105,7 @@ DC01 assure les rôles :
 - DNS
 - DHCP
 
-Le domaine utilisé est :
-
-```text
-esnlab.local
-```
-
-Commandes utilisées pour contrôler le domaine et les enregistrements SRV :
+Les commandes suivantes permettent de contrôler le domaine et la découverte des services Active Directory :
 
 ```powershell
 Resolve-DnsName esnlab.local
@@ -99,69 +114,68 @@ Resolve-DnsName _kerberos._tcp.dc._msdcs.esnlab.local -Type SRV
 nltest /dsgetdc:esnlab.local
 ```
 
-![Validation DNS et SRV](evidence/VMware/09_DC01_DNS_SRV.png)
+<div align="center">
+  <img src="evidence/VMware/09_DC01_DNS_SRV.png" alt="Validation DNS et SRV" width="850">
+</div>
 
-## Organisation Active Directory
+La résolution du domaine et les enregistrements SRV permettent de localiser correctement DC01.
 
-Les OU utilisées sont notamment :
-
-- Compta
-- Support
-- Postes
-- Serveurs
-
-![OU utilisateurs et groupes](evidence/VMware/10_AD_OU_Utilisateurs_Groupes.PNG)
-
-## Chaîne AGDLP
-
-Alice appartient au groupe métier `GG_Compta`.
-
-`GG_Compta` appartient au groupe local de domaine portant les permissions sur le partage.
-
-![Validation AGDLP](evidence/VMware/11_AD_AGDLP.png)
+<div align="center">
+  <img src="evidence/VMware/24_CLIENT01_Reseau_DNS.png" alt="Validation DNS CLIENT01" width="850">
+</div>
 
 **Résultat : PASS**
 
 ---
 
-# 3. DHCP
+# 3. Active Directory et AGDLP
 
-DC01 distribue la configuration réseau à CLIENT01.
+La gestion des droits du partage Compta repose sur une chaîne AGDLP.
+
+```text
+Alice
+  ↓
+GG_Compta
+  ↓
+DL_Partage_Compta_RW
+  ↓
+\\FILE01\Compta
+```
+
+<div align="center">
+  <img src="evidence/VMware/11_AD_AGDLP.png" alt="Chaîne AGDLP" width="850">
+</div>
+
+Alice appartient au groupe métier `GG_Compta`, lui-même membre du groupe local de domaine portant les permissions sur la ressource.
+
+**Résultat : PASS**
+
+---
+
+# 4. DHCP
+
+DC01 fournit les paramètres réseau de CLIENT01.
 
 Configuration attendue :
 
-- réseau : `192.168.10.0/24`
-- passerelle : `192.168.10.1`
-- DNS : `192.168.10.10`
-- suffixe DNS : `esnlab.local`
+```text
+Réseau      : 192.168.10.0/24
+Passerelle  : 192.168.10.1
+DNS         : 192.168.10.10
+Domaine     : esnlab.local
+```
 
-## Configuration du serveur DHCP
+## Configuration sur DC01
 
-![DHCP DC01](evidence/VMware/12_DC01_DHCP.png)
+<div align="center">
+  <img src="evidence/VMware/12_DC01_DHCP.png" alt="Configuration DHCP DC01" width="850">
+</div>
 
 ## Bail reçu par CLIENT01
 
-![DHCP CLIENT01](evidence/VMware/13_CLIENT01_DHCP.png)
-
-**Résultat : PASS**
-
----
-
-# 4. CLIENT01 et domaine
-
-CLIENT01 est joint au domaine `esnlab.local`.
-
-Commandes de contrôle :
-
-```powershell
-ipconfig /all
-Resolve-DnsName esnlab.local
-nltest /dsgetdc:esnlab.local
-```
-
-![CLIENT01 domaine](evidence/VMware/14_CLIENT01_Domaine.png)
-
-![CLIENT01 réseau et DNS](evidence/VMware/24_CLIENT01_Reseau_DNS.png)
+<div align="center">
+  <img src="evidence/VMware/13_CLIENT01_DHCP.png" alt="Bail DHCP CLIENT01" width="850">
+</div>
 
 **Résultat : PASS**
 
@@ -169,25 +183,32 @@ nltest /dsgetdc:esnlab.local
 
 # 5. Serveur de fichiers FILE01
 
-FILE01 héberge les partages réseau.
-
-Le partage protégé utilisé pour les tests est :
+FILE01 héberge notamment :
 
 ```text
+\\FILE01\Partages
 \\FILE01\Compta
 ```
 
+Le partage `Compta` est protégé par des permissions SMB et NTFS.
+
 ## Partages
 
-![Partages FILE01](evidence/VMware/15_FILE01_Partages.png)
+<div align="center">
+  <img src="evidence/VMware/15_FILE01_Partages.png" alt="Partages FILE01" width="850">
+</div>
 
 ## Permissions SMB
 
-![SMB FILE01](evidence/VMware/16_FILE01_SMB.png)
+<div align="center">
+  <img src="evidence/VMware/16_FILE01_SMB.png" alt="Permissions SMB" width="850">
+</div>
 
 ## Permissions NTFS
 
-![Droits FILE01](evidence/VMware/17_FILE01_Droits.png)
+<div align="center">
+  <img src="evidence/VMware/17_FILE01_Droits.png" alt="Permissions NTFS" width="850">
+</div>
 
 **Résultat : PASS**
 
@@ -201,107 +222,122 @@ La GPO `J2-Test` configure le lecteur réseau `P:` vers :
 \\FILE01\Partages
 ```
 
-## Configuration de la GPO
+## Configuration
 
-![GPO J2-Test](evidence/VMware/18_GPO_J2_Test.png)
+<div align="center">
+  <img src="evidence/VMware/18_GPO_J2_Test.png" alt="Configuration GPO J2-Test" width="850">
+</div>
 
-## Application sur CLIENT01
-
-Commandes utilisées :
+## Vérification côté CLIENT01
 
 ```powershell
 gpupdate /force
 gpresult /r
 ```
 
-![GPO appliquée](evidence/VMware/20_CLIENT01_GPO_Appliquee.png)
+<div align="center">
+  <img src="evidence/VMware/20_CLIENT01_GPO_Appliquee.png" alt="GPO appliquée sur CLIENT01" width="850">
+</div>
 
-## Lecteur réseau P:
+## Lecteur P:
 
-![Lecteur réseau P](evidence/VMware/21_CLIENT01_Lecteur_P.png)
+<div align="center">
+  <img src="evidence/VMware/21_CLIENT01_Lecteur_P.png" alt="Lecteur réseau P" width="850">
+</div>
 
 **Résultat : PASS**
 
 ---
 
-# 7. Contrôle des droits Compta
+# 7. Contrôle des accès au partage Compta
 
-## Alice - accès autorisé
+## Alice — accès autorisé
 
 Alice appartient à la chaîne de groupes autorisée.
 
-Elle peut accéder au partage et créer un fichier dans :
+Test réalisé :
 
-```text
-\\FILE01\Compta
+```powershell
+dir \\FILE01\Compta
+echo Test Alice > \\FILE01\Compta\preuve_alice.txt
 ```
 
-![Alice PASS](evidence/VMware/22_Alice_PASS.png)
+<div align="center">
+  <img src="evidence/VMware/22_Alice_PASS.png" alt="Alice accès autorisé" width="850">
+</div>
 
 **Résultat : PASS**
 
 ---
 
-## Bob - accès refusé
+## Bob — accès refusé
 
-Bob possède un compte actif mais n'appartient pas au groupe `GG_Compta`.
+Bob possède un compte actif mais n'appartient pas au groupe métier `GG_Compta`.
 
-![Bob hors Compta](evidence/VMware/29_AD_Bob_Hors_Compta.png)
+<div align="center">
+  <img src="evidence/VMware/29_AD_Bob_Hors_Compta.png" alt="Bob hors du groupe Compta" width="850">
+</div>
 
-Le test d'accès au partage retourne un refus :
+Test :
 
-![Bob DENY](evidence/VMware/23_Bob_DENY.png)
+```powershell
+dir \\FILE01\Compta
+```
+
+<div align="center">
+  <img src="evidence/VMware/23_Bob_DENY.png" alt="Bob accès refusé" width="850">
+</div>
 
 **Résultat : DENY**
 
 ---
 
-# 8. Infrastructure réseau - Packet Tracer
+# 8. Infrastructure Packet Tracer
 
 ## Plan d'adressage
 
 | Réseau | Adresse | Passerelle |
 |---|---|---|
-| VLAN 10 - Utilisateurs | 192.168.2.0/25 | 192.168.2.1 |
-| VLAN 20 - Serveurs | 192.168.2.128/25 | 192.168.2.129 |
+| VLAN 10 — Utilisateurs | 192.168.2.0/25 | 192.168.2.1 |
+| VLAN 20 — Serveurs | 192.168.2.128/25 | 192.168.2.129 |
 
-Le routage inter-VLAN est réalisé par R1.
+Le routage inter-VLAN est assuré par R1.
 
 ---
 
-## SW1 - VLAN et trunk
+## SW1 — VLAN et trunk
 
-Le port utilisateur appartient au VLAN 10.
-
-Le trunk entre SW1 et SW2 transporte les VLAN 10 et 20.
-
-Commandes utilisées :
+Commandes de contrôle :
 
 ```text
 show vlan brief
 show interfaces trunk
 ```
 
-![SW1 VLAN et trunk](evidence/PacketTracer/01%20-%20CTRL%20-%20SW1.png)
+<div align="center">
+  <img src="evidence/PacketTracer/01%20-%20CTRL%20-%20SW1.png" alt="Validation SW1" width="850">
+</div>
+
+Le VLAN 10 est présent et le trunk transporte les VLAN 10 et 20.
 
 **Résultat : PASS**
 
 ---
 
-## SW2 - VLAN et trunks
+## SW2 — VLAN et trunks
 
-Le port serveur appartient au VLAN 20.
-
-Les trunks assurent le transport des VLAN 10 et 20 entre SW1, SW2 et R1.
-
-Commandes utilisées :
+Commandes :
 
 ```text
 show vlan brief
 show interfaces trunk
 ```
 
-![SW2 VLAN et trunks](evidence/PacketTracer/02%20-%20CTRL%20-%20SW2.png)
+<div align="center">
+  <img src="evidence/PacketTracer/02%20-%20CTRL%20-%20SW2.png" alt="Validation SW2" width="850">
+</div>
+
+Les trunks assurent le transport des VLAN entre SW1, SW2 et R1.
 
 **Résultat : PASS**
 
@@ -309,24 +345,33 @@ show interfaces trunk
 
 ## Routage inter-VLAN
 
-R1 utilise des sous-interfaces 802.1Q pour assurer le routage entre les VLAN.
-
-Commandes utilisées :
+Commandes :
 
 ```text
 show ip interface brief
 show ip route
 ```
 
-![Routage R1](evidence/PacketTracer/03%20-%20CTRL%20-%20R1.png)
+<div align="center">
+  <img src="evidence/PacketTracer/03%20-%20CTRL%20-%20R1.png" alt="Routage R1" width="850">
+</div>
+
+Les réseaux :
+
+```text
+192.168.2.0/25
+192.168.2.128/25
+```
+
+sont directement connectés à R1.
 
 **Résultat : PASS**
 
 ---
 
-## Test de connectivité
+## Tests de connectivité
 
-Tests effectués depuis CLIENT01 :
+Depuis CLIENT01 :
 
 ```text
 ping 192.168.2.1
@@ -334,7 +379,9 @@ ping 192.168.2.129
 ping 192.168.2.140
 ```
 
-![Ping inter-VLAN](evidence/PacketTracer/04%20-%20CTRL%20-%20PC%20CLIENT%20-%20PING.png)
+<div align="center">
+  <img src="evidence/PacketTracer/04%20-%20CTRL%20-%20PC%20CLIENT%20-%20PING.png" alt="Tests inter-VLAN" width="850">
+</div>
 
 Les tests réussissent sans perte de paquets.
 
@@ -350,7 +397,7 @@ Le dossier :
 evidence/baseline/
 ```
 
-contient les informations de référence collectées pour le projet :
+contient les informations de référence :
 
 ```text
 dns-before.txt
@@ -359,24 +406,24 @@ net-adapters.txt
 route-print.txt
 ```
 
-Ces fichiers permettent de conserver une trace de l'état réseau de référence.
+Ces fichiers permettent de conserver une trace de l'état réseau observé.
 
 ---
 
 # 10. Recette finale
 
-| Test | Attendu | Résultat |
-|---|---:|---:|
-| Boot / état des VM | PASS | PASS |
-| DNS domaine / SRV | PASS | PASS |
-| Bail DHCP cohérent | PASS | PASS |
-| Routage inter-VLAN | PASS | PASS |
-| Alice vers partage Compta | PASS | PASS |
-| Bob vers partage Compta | DENY | DENY |
+| Test | Attendu | Observé | Verdict |
+|---|---:|---|---:|
+| Boot / état des VM | PASS | VM opérationnelles et snapshots présents | PASS |
+| DNS domaine / SRV | PASS | Domaine et SRV résolus | PASS |
+| Bail DHCP cohérent | PASS | Configuration réseau cohérente | PASS |
+| Routage inter-VLAN | PASS | Routes présentes et ping réussi | PASS |
+| Alice → Compta | PASS | Accès et écriture autorisés | PASS |
+| Bob → Compta | DENY | Accès refusé | DENY |
 
 ---
 
-# 11. Vérification automatique des preuves
+# 11. Vérification automatique avec Python
 
 Le fichier :
 
@@ -384,7 +431,7 @@ Le fichier :
 evidence.json
 ```
 
-référence les principales preuves utilisées pour valider le projet.
+décrit les tests et les preuves utilisées.
 
 Le script :
 
@@ -392,22 +439,18 @@ Le script :
 check_evidence.py
 ```
 
-contrôle automatiquement que toutes les preuves déclarées dans `evidence.json` sont bien présentes dans le dépôt.
+vérifie automatiquement que toutes les preuves déclarées existent réellement.
 
-## Récupérer le projet
+## Exécution locale
 
-Depuis PowerShell :
+Cloner le dépôt :
 
 ```powershell
 git clone https://github.com/Ptite3ulle/ESN-LAB-PERSO.git
 cd ESN-LAB-PERSO
 ```
 
-## Lancer le script
-
-Python 3 doit être installé.
-
-Sous Windows :
+Puis lancer :
 
 ```powershell
 py check_evidence.py
@@ -419,41 +462,72 @@ ou :
 python check_evidence.py
 ```
 
-Le script contrôle chaque fichier déclaré dans `evidence.json`.
-
-Exemple de résultat :
+Résultat attendu :
 
 ```text
-Boot et etat des VM - attendu : PASS
-  [OK] evidence/VMware/01_VMware_Lab.png
-  [OK] evidence/VMware/06_DC01_Snapshot.png
-  [OK] evidence/VMware/07_FILE01_Snapshot.png
-  [OK] evidence/VMware/08_CLIENT01_Snapshot.png
-
-DNS domaine et enregistrements SRV - attendu : PASS
-  [OK] evidence/VMware/09_DC01_DNS_SRV.png
-
-...
-
 === RESULTAT : PASS ===
-Toutes les preuves déclarées dans evidence.json sont présentes.
-```
-
-Si un fichier déclaré est absent, le script retourne :
-
-```text
-[MANQUANT]
-```
-
-et termine avec :
-
-```text
-=== RESULTAT : ECHEC ===
+Toutes les preuves sont présentes et les verdicts sont cohérents.
 ```
 
 ---
 
-# 12. Organisation du dépôt
+## Exécution directement avec GitHub Actions
+
+Le contrôle peut également être lancé depuis GitHub.
+
+Dans le dépôt :
+
+```text
+Actions
+→ Vérification des preuves
+→ Run workflow
+```
+
+GitHub démarre alors automatiquement une machine Linux avec Python et exécute :
+
+```text
+python check_evidence.py
+```
+
+Le contrôle est également exécuté automatiquement lorsqu'une modification concernant les preuves est envoyée sur `main`.
+
+---
+
+# 12. Rapports complets
+
+Les rapports détaillés du projet sont disponibles directement dans le dépôt.
+
+### Rapport réseau — Cisco Packet Tracer
+
+[ Télécharger le rapport Packet Tracer ](rapports/01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf)
+
+Contenu :
+
+- topologie
+- VLAN 10 / VLAN 20
+- trunks
+- routage inter-VLAN
+- tests de connectivité
+
+### Rapport systèmes — VMware
+
+[ Télécharger le rapport VMware ](rapports/02_-_Benoit_CARRIC_Rapport_VMware.pdf)
+
+Contenu :
+
+- VMware
+- Active Directory
+- DNS
+- DHCP
+- GPO
+- SMB / NTFS
+- AGDLP
+- tests Alice / Bob
+- recette finale
+
+---
+
+# 13. Organisation du dépôt
 
 ```text
 ESN-LAB-PERSO
@@ -462,45 +536,46 @@ ESN-LAB-PERSO
 ├── evidence.json
 ├── check_evidence.py
 │
+├── .github
+│   └── workflows
+│       └── check-evidence.yml
+│
+├── rapports
+│   ├── 01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf
+│   └── 02_-_Benoit_CARRIC_Rapport_VMware.pdf
+│
 └── evidence
-    │
     ├── baseline
-    │   ├── dns-before.txt
-    │   ├── ipconfig-all.txt
-    │   ├── net-adapters.txt
-    │   └── route-print.txt
-    │
     ├── PacketTracer
-    │   ├── 01 - CTRL - SW1.png
-    │   ├── 02 - CTRL - SW2.png
-    │   ├── 03 - CTRL - R1.png
-    │   └── 04 - CTRL - PC CLIENT - PING.png
-    │
     └── VMware
-        └── captures de validation VMware
 ```
 
 ---
 
 # Conclusion
 
-La maquette permet de valider :
+La maquette permet de valider le fonctionnement de bout en bout des principaux éléments systèmes et réseaux du projet :
 
-- le fonctionnement des VM ;
-- Active Directory ;
-- DNS ;
-- DHCP ;
-- la GPO ;
-- les droits SMB et NTFS ;
-- la méthode AGDLP ;
-- les VLAN 10 et 20 ;
-- les trunks 802.1Q ;
-- le routage inter-VLAN ;
-- l'accès autorisé pour Alice ;
-- le refus d'accès pour Bob.
+- VM et snapshots
+- Active Directory
+- DNS
+- DHCP
+- GPO
+- SMB / NTFS
+- AGDLP
+- VLAN
+- trunks
+- routage inter-VLAN
+- accès autorisé pour Alice
+- refus d'accès pour Bob
 
-Les preuves sont conservées dans le dépôt et contrôlables automatiquement avec `check_evidence.py`.
+Toutes les preuves restent consultables directement dans le dépôt et peuvent être contrôlées automatiquement avec `check_evidence.py`.
 
 ---
 
-**Benoît CARRIC - B3 SRC 2026-2027 - Sup de Vinci**
+<div align="center">
+
+**Benoît CARRIC**  
+**B3 SRC 2026-2027 — Sup de Vinci**
+
+</div>

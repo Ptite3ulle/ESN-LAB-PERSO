@@ -4,8 +4,10 @@
   "domaine": "esnlab.local",
   "tests": [
     {
-      "nom": "Boot et etat des VM",
+      "test": "Boot et etat des VM",
       "attendu": "PASS",
+      "observe": "Les VM sont operationnelles et les snapshots sont presents",
+      "verdict": "PASS",
       "preuves": [
         "evidence/VMware/01_VMware_Lab.png",
         "evidence/VMware/06_DC01_Snapshot.png",
@@ -14,39 +16,53 @@
       ]
     },
     {
-      "nom": "DNS domaine et enregistrements SRV",
+      "test": "DNS domaine et enregistrements SRV",
       "attendu": "PASS",
+      "observe": "Le domaine esnlab.local et les enregistrements SRV sont resolus",
+      "verdict": "PASS",
       "preuves": [
-        "evidence/VMware/09_DC01_DNS_SRV.png"
+        "evidence/VMware/09_DC01_DNS_SRV.png",
+        "evidence/VMware/24_CLIENT01_Reseau_DNS.png"
       ]
     },
     {
-      "nom": "Bail DHCP coherent",
+      "test": "Bail DHCP coherent",
       "attendu": "PASS",
+      "observe": "CLIENT01 recoit une configuration IP, DNS et passerelle coherente",
+      "verdict": "PASS",
       "preuves": [
         "evidence/VMware/12_DC01_DHCP.png",
         "evidence/VMware/13_CLIENT01_DHCP.png"
       ]
     },
     {
-      "nom": "Routage inter-VLAN",
+      "test": "Routage inter-VLAN",
       "attendu": "PASS",
+      "observe": "Les routes sont presentes et les tests inter-VLAN reussissent",
+      "verdict": "PASS",
       "preuves": [
         "evidence/PacketTracer/03 - CTRL - R1.png",
         "evidence/PacketTracer/04 - CTRL - PC CLIENT - PING.png"
       ]
     },
     {
-      "nom": "Alice acces partage Compta",
+      "test": "Alice acces partage Compta",
       "attendu": "PASS",
+      "observe": "Alice appartient a la chaine AGDLP et accede au partage Compta",
+      "verdict": "PASS",
       "preuves": [
+        "evidence/VMware/11_AD_AGDLP.png",
+        "evidence/VMware/17_FILE01_Droits.png",
         "evidence/VMware/22_Alice_PASS.png"
       ]
     },
     {
-      "nom": "Bob acces partage Compta",
+      "test": "Bob acces partage Compta",
       "attendu": "DENY",
+      "observe": "Bob n'appartient pas au groupe autorise et son acces est refuse",
+      "verdict": "DENY",
       "preuves": [
+        "evidence/VMware/29_AD_Bob_Hors_Compta.png",
         "evidence/VMware/23_Bob_DENY.png"
       ]
     }
