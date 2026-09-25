@@ -1,4 +1,4 @@
-# Incident GPO J2-Test
+﻿# Incident GPO J2-Test
 
 [← DNS](01-dns.md) | [Incidents](README.md) | [Accueil](../../README.md) | [Inter-VLAN →](03-intervlan.md)
 
@@ -9,7 +9,7 @@
 Avant l'incident, `gpresult /r` montre que `J2-Test` est appliquée.
 
 <details>
-<summary><img src="https://img.shields.io/badge/AVANT-AFFICHER-blue" alt="Afficher"> <strong>GPO avant incident</strong></summary>
+<summary><strong>🔵 ETAT AVANT - AFFICHER - GPO avant incident</strong></summary>
 
 <br>
 
@@ -24,7 +24,7 @@ Avant l'incident, `gpresult /r` montre que `J2-Test` est appliquée.
 Le lien de la GPO `J2-Test` est volontairement désactivé dans la console de gestion des stratégies de groupe.
 
 <details>
-<summary><img src="https://img.shields.io/badge/INCIDENT-AFFICHER-orange" alt="Afficher"> <strong>Lien GPO désactivé</strong></summary>
+<summary><strong>⚠️ INCIDENT - AFFICHER - Lien GPO désactivé</strong></summary>
 
 <br>
 
@@ -42,7 +42,7 @@ gpresult /r
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/INCIDENT-AFFICHER-orange" alt="Afficher"> <strong>GPO absente après incident</strong></summary>
+<summary><strong>⚠️ INCIDENT - AFFICHER - GPO absente après incident</strong></summary>
 
 <br>
 
@@ -66,7 +66,7 @@ gpresult /r
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/PREUVE_PASS-AFFICHER-brightgreen" alt="Afficher"> <strong>GPO après correction</strong></summary>
+<summary><strong>✅ PREUVE PASS - AFFICHER - GPO après correction</strong></summary>
 
 <br>
 
@@ -87,3 +87,4 @@ gpresult /r
 ---
 
 [← DNS](01-dns.md) | [Incidents](README.md) | [Accueil](../../README.md) | [Inter-VLAN →](03-intervlan.md)
+

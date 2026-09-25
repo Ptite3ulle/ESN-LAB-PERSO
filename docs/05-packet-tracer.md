@@ -1,4 +1,4 @@
-# 05 - Cisco Packet Tracer
+﻿# 05 - Cisco Packet Tracer
 
 [← FILE01 & droits](04-file01-droits.md) | [Accueil](../README.md) | [Sauvegarde & restauration →](06-sauvegarde-restauration.md)
 
@@ -30,7 +30,7 @@ show interfaces trunk
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Contrôle SW1</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Contrôle SW1</strong></summary>
 
 <br>
 
@@ -65,7 +65,7 @@ show interfaces trunk
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Contrôle SW2</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Contrôle SW2</strong></summary>
 
 <br>
 
@@ -99,7 +99,7 @@ show ip route
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Contrôle R1</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Contrôle R1</strong></summary>
 
 <br>
 
@@ -134,7 +134,7 @@ ping 192.168.2.140
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Tests de ping</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Tests de ping</strong></summary>
 
 <br>
 
@@ -187,3 +187,4 @@ Le fichier permet de consulter directement :
 ---
 
 [← FILE01 & droits](04-file01-droits.md) | [Accueil](../README.md) | [Sauvegarde & restauration →](06-sauvegarde-restauration.md)
+

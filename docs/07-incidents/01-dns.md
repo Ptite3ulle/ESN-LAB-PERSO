@@ -1,4 +1,4 @@
-# Incident DNS
+﻿# Incident DNS
 
 [← Synthèse](README.md) | [Incidents](README.md) | [Accueil](../../README.md) | [GPO →](02-gpo.md)
 
@@ -15,7 +15,7 @@ CLIENT01 utilise normalement :
 comme serveur DNS.
 
 <details>
-<summary><img src="https://img.shields.io/badge/AVANT-AFFICHER-blue" alt="Afficher"> <strong>DNS avant incident</strong></summary>
+<summary><strong>🔵 ETAT AVANT - AFFICHER - DNS avant incident</strong></summary>
 
 <br>
 
@@ -44,7 +44,7 @@ Resolve-DnsName esnlab.local
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/INCIDENT-AFFICHER-orange" alt="Afficher"> <strong>Incident DNS</strong></summary>
+<summary><strong>⚠️ INCIDENT - AFFICHER - Incident DNS</strong></summary>
 
 <br>
 
@@ -78,7 +78,7 @@ nltest /dsgetdc:esnlab.local
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/PREUVE_PASS-AFFICHER-brightgreen" alt="Afficher"> <strong>DNS après correction</strong></summary>
+<summary><strong>✅ PREUVE PASS - AFFICHER - DNS après correction</strong></summary>
 
 <br>
 
@@ -99,3 +99,4 @@ le DNS `192.168.10.10` est de nouveau utilisé et la résolution fonctionne.
 ---
 
 [← Synthèse](README.md) | [Incidents](README.md) | [Accueil](../../README.md) | [GPO →](02-gpo.md)
+

@@ -1,4 +1,4 @@
-# Incident DHCP
+﻿# Incident DHCP
 
 [← Inter-VLAN](03-intervlan.md) | [Incidents](README.md) | [Accueil](../../README.md) | [Boot →](05-boot.md)
 
@@ -21,7 +21,7 @@ ipconfig
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/INCIDENT-AFFICHER-orange" alt="Afficher"> <strong>Incident DHCP</strong></summary>
+<summary><strong>⚠️ INCIDENT - AFFICHER - Incident DHCP</strong></summary>
 
 <br>
 
@@ -62,7 +62,7 @@ ipconfig
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/PREUVE_PASS-AFFICHER-brightgreen" alt="Afficher"> <strong>DHCP après correction</strong></summary>
+<summary><strong>✅ PREUVE PASS - AFFICHER - DHCP après correction</strong></summary>
 
 <br>
 
@@ -87,3 +87,4 @@ CLIENT01 reçoit de nouveau la passerelle correcte :
 ---
 
 [← Inter-VLAN](03-intervlan.md) | [Incidents](README.md) | [Accueil](../../README.md) | [Boot →](05-boot.md)
+

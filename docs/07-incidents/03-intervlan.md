@@ -1,4 +1,4 @@
-# Incident inter-VLAN
+﻿# Incident inter-VLAN
 
 [← GPO](02-gpo.md) | [Incidents](README.md) | [Accueil](../../README.md) | [DHCP →](04-dhcp.md)
 
@@ -9,7 +9,7 @@
 Sur R1, les sous-interfaces VLAN sont actives.
 
 <details>
-<summary><img src="https://img.shields.io/badge/AVANT-AFFICHER-blue" alt="Afficher"> <strong>R1 avant incident</strong></summary>
+<summary><strong>🔵 ETAT AVANT - AFFICHER - R1 avant incident</strong></summary>
 
 <br>
 
@@ -34,7 +34,7 @@ end
 Le test de communication vers FILE01 échoue.
 
 <details>
-<summary><img src="https://img.shields.io/badge/INCIDENT-AFFICHER-orange" alt="Afficher"> <strong>Incident inter-VLAN</strong></summary>
+<summary><strong>⚠️ INCIDENT - AFFICHER - Incident inter-VLAN</strong></summary>
 
 <br>
 
@@ -59,7 +59,7 @@ end
 Puis le même test est relancé.
 
 <details>
-<summary><img src="https://img.shields.io/badge/PREUVE_PASS-AFFICHER-brightgreen" alt="Afficher"> <strong>Inter-VLAN après correction</strong></summary>
+<summary><strong>✅ PREUVE PASS - AFFICHER - Inter-VLAN après correction</strong></summary>
 
 <br>
 
@@ -80,3 +80,4 @@ la communication inter-VLAN fonctionne de nouveau.
 ---
 
 [← GPO](02-gpo.md) | [Incidents](README.md) | [Accueil](../../README.md) | [DHCP →](04-dhcp.md)
+

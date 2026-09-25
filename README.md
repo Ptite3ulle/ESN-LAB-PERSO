@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # Projet J3 - ESN-LAB-PERSO
 
@@ -96,3 +96,4 @@ Toutes les preuves sont presentes et les verdicts sont coherents.
 **Benoît CARRIC - B3 SRC 2026-2027 - Sup de Vinci**
 
 </div>
+

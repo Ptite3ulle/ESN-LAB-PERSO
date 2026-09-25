@@ -1,4 +1,4 @@
-# 04 - FILE01 & droits
+﻿# 04 - FILE01 & droits
 
 [← DHCP, CLIENT01 & GPO](03-dhcp-client-gpo.md) | [Accueil](../README.md) | [Packet Tracer →](05-packet-tracer.md)
 
@@ -23,7 +23,7 @@ Partages utilisés :
 ### 7.1 Partages présents
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Partages FILE01</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Partages FILE01</strong></summary>
 
 <br>
 
@@ -43,7 +43,7 @@ Partages utilisés :
 ### 7.2 Permissions SMB
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Permissions SMB</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Permissions SMB</strong></summary>
 
 <br>
 
@@ -62,7 +62,7 @@ Partages utilisés :
 ### 7.3 Permissions NTFS
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Permissions NTFS</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Permissions NTFS</strong></summary>
 
 <br>
 
@@ -112,7 +112,7 @@ dir \\FILE01\Compta
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/PREUVE_PASS-AFFICHER-brightgreen" alt="Afficher"> <strong>Alice PASS</strong></summary>
+<summary><strong>✅ PREUVE PASS - AFFICHER - Alice PASS</strong></summary>
 
 <br>
 
@@ -140,7 +140,7 @@ les permissions prévues pour Alice fonctionnent.
 Bob possède un compte du domaine mais ne fait pas partie du groupe `GG_Compta`.
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Bob hors groupe Compta</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Bob hors groupe Compta</strong></summary>
 
 <br>
 
@@ -157,7 +157,7 @@ dir \\FILE01\Compta
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/DENY_ATTENDU-AFFICHER-brightgreen" alt="Afficher"> <strong>Bob DENY</strong></summary>
+<summary><strong>✅ DENY ATTENDU - AFFICHER - Bob DENY</strong></summary>
 
 <br>
 
@@ -183,3 +183,4 @@ le refus est le comportement attendu et confirme que les permissions sont correc
 ---
 
 [← DHCP, CLIENT01 & GPO](03-dhcp-client-gpo.md) | [Accueil](../README.md) | [Packet Tracer →](05-packet-tracer.md)
+

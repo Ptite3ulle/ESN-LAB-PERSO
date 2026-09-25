@@ -1,4 +1,4 @@
-# 02 - Active Directory & DNS
+﻿# 02 - Active Directory & DNS
 
 [← Architecture & baseline](01-architecture-baseline.md) | [Accueil](../README.md) | [DHCP, CLIENT01 & GPO →](03-dhcp-client-gpo.md)
 
@@ -27,7 +27,7 @@ nltest /dsgetdc:esnlab.local
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Contrôle DNS et SRV</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Contrôle DNS et SRV</strong></summary>
 
 <br>
 
@@ -47,7 +47,7 @@ nltest /dsgetdc:esnlab.local
 Un contrôle est également effectué depuis CLIENT01.
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Contrôle réseau et DNS CLIENT01</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Contrôle réseau et DNS CLIENT01</strong></summary>
 
 <br>
 
@@ -77,7 +77,7 @@ L'annuaire est organisé avec plusieurs unités d'organisation :
 - Serveurs
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>OU utilisateurs et groupes</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - OU utilisateurs et groupes</strong></summary>
 
 <br>
 
@@ -128,7 +128,7 @@ DL_Partage_Compta_RW
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Chaîne AGDLP</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Chaîne AGDLP</strong></summary>
 
 <br>
 
@@ -155,3 +155,4 @@ les droits ne sont pas attribués directement à l'utilisateur. Ils sont gérés
 ---
 
 [← Architecture & baseline](01-architecture-baseline.md) | [Accueil](../README.md) | [DHCP, CLIENT01 & GPO →](03-dhcp-client-gpo.md)
+

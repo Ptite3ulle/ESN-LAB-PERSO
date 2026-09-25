@@ -1,4 +1,4 @@
-# 03 - DHCP, CLIENT01 & GPO
+﻿# 03 - DHCP, CLIENT01 & GPO
 
 [← Active Directory & DNS](02-active-directory-dns.md) | [Accueil](../README.md) | [FILE01 & droits →](04-file01-droits.md)
 
@@ -25,7 +25,7 @@ Domaine     : esnlab.local
 ### 5.1 Configuration DHCP sur DC01
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Configuration DHCP DC01</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Configuration DHCP DC01</strong></summary>
 
 <br>
 
@@ -46,7 +46,7 @@ Domaine     : esnlab.local
 ### 5.2 Configuration reçue par CLIENT01
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Bail DHCP CLIENT01</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Bail DHCP CLIENT01</strong></summary>
 
 <br>
 
@@ -93,7 +93,7 @@ nltest /dsgetdc:esnlab.local
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>CLIENT01 membre du domaine</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - CLIENT01 membre du domaine</strong></summary>
 
 <br>
 
@@ -110,7 +110,7 @@ nltest /dsgetdc:esnlab.local
 Contrôle réseau et DNS :
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>CLIENT01 réseau et DNS</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - CLIENT01 réseau et DNS</strong></summary>
 
 <br>
 
@@ -149,7 +149,7 @@ vers :
 ### 8.1 Configuration de la GPO
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Configuration GPO J2-Test</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Configuration GPO J2-Test</strong></summary>
 
 <br>
 
@@ -176,7 +176,7 @@ gpresult /r
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/PREUVE_PASS-AFFICHER-brightgreen" alt="Afficher"> <strong>GPO appliquée</strong></summary>
+<summary><strong>✅ PREUVE PASS - AFFICHER - GPO appliquée</strong></summary>
 
 <br>
 
@@ -195,7 +195,7 @@ gpresult /r
 ### 8.3 Lecteur réseau P:
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Lecteur réseau P</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Lecteur réseau P</strong></summary>
 
 <br>
 
@@ -220,3 +220,4 @@ la GPO est présente sur le domaine et son application est confirmée côté cli
 ---
 
 [← Active Directory & DNS](02-active-directory-dns.md) | [Accueil](../README.md) | [FILE01 & droits →](04-file01-droits.md)
+

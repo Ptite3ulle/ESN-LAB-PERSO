@@ -1,4 +1,4 @@
-# 08 - Recette & validation
+﻿# 08 - Recette & validation
 
 [← Incidents & diagnostic](07-incidents/README.md) | [Accueil](../README.md) | [Livrables →](09-livrables.md)
 
@@ -121,3 +121,4 @@ Le badge affiché en haut du README indique le résultat du dernier contrôle au
 ---
 
 [← Incidents & diagnostic](07-incidents/README.md) | [Accueil](../README.md) | [Livrables →](09-livrables.md)
+

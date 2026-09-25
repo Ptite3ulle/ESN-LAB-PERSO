@@ -1,4 +1,4 @@
-# 06 - Sauvegarde & restauration
+﻿# 06 - Sauvegarde & restauration
 
 [← Packet Tracer](05-packet-tracer.md) | [Accueil](../README.md) | [Incidents & diagnostic →](07-incidents/README.md)
 
@@ -26,7 +26,7 @@ Partage utilisé :
 Windows Server Backup a été installé sur `DC01`.
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Windows Server Backup installé</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Windows Server Backup installé</strong></summary>
 
 <br>
 
@@ -49,7 +49,7 @@ preuve.txt
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/AVANT-AFFICHER-blue" alt="Afficher"> <strong>Répertoire de test avant sauvegarde</strong></summary>
+<summary><strong>🔵 ETAT AVANT - AFFICHER - Répertoire de test avant sauvegarde</strong></summary>
 
 <br>
 
@@ -68,7 +68,7 @@ PREUVE SAUVEGARDE PROJET J3
 Le hash SHA256 du fichier est relevé avant sauvegarde afin de pouvoir vérifier son intégrité après restauration.
 
 <details>
-<summary><img src="https://img.shields.io/badge/AVANT-AFFICHER-blue" alt="Afficher"> <strong>Hash avant sauvegarde</strong></summary>
+<summary><strong>🔵 ETAT AVANT - AFFICHER - Hash avant sauvegarde</strong></summary>
 
 <br>
 
@@ -89,7 +89,7 @@ wbadmin start backup -backupTarget:\\FILE01\Backups$ -include:C:\TEST_BACKUP -vs
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/PREUVE_PASS-AFFICHER-brightgreen" alt="Afficher"> <strong>Sauvegarde WBAdmin réussie</strong></summary>
+<summary><strong>✅ PREUVE PASS - AFFICHER - Sauvegarde WBAdmin réussie</strong></summary>
 
 <br>
 
@@ -121,7 +121,7 @@ Test-Path "C:\TEST_BACKUP\preuve.txt"
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/AVANT-AFFICHER-blue" alt="Afficher"> <strong>Fichier supprimé avant restauration</strong></summary>
+<summary><strong>🔵 ETAT AVANT - AFFICHER - Fichier supprimé avant restauration</strong></summary>
 
 <br>
 
@@ -150,7 +150,7 @@ wbadmin get versions -backupTarget:\\FILE01\Backups$
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Version de sauvegarde WBAdmin</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Version de sauvegarde WBAdmin</strong></summary>
 
 <br>
 
@@ -167,7 +167,7 @@ wbadmin get items -version:09/25/2026-20:17 -backupTarget:\\FILE01\Backups$ -mac
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/CAPTURE-AFFICHER-blue" alt="Afficher"> <strong>Contenu de la sauvegarde WBAdmin</strong></summary>
+<summary><strong>📸 CAPTURE - AFFICHER - Contenu de la sauvegarde WBAdmin</strong></summary>
 
 <br>
 
@@ -195,7 +195,7 @@ Get-FileHash "C:\TEST_BACKUP\preuve.txt"
 ```
 
 <details>
-<summary><img src="https://img.shields.io/badge/PREUVE_PASS-AFFICHER-brightgreen" alt="Afficher"> <strong>Restauration réussie</strong></summary>
+<summary><strong>✅ PREUVE PASS - AFFICHER - Restauration réussie</strong></summary>
 
 <br>
 
@@ -239,3 +239,4 @@ est validé.
 ---
 
 [← Packet Tracer](05-packet-tracer.md) | [Accueil](../README.md) | [Incidents & diagnostic →](07-incidents/README.md)
+
