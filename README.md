@@ -754,25 +754,24 @@ la communication entre les deux VLAN fonctionne.
 
 Le fichier Packet Tracer utilisé pour la partie réseau est disponible directement dans le dépôt.
 
-## Télécharger la maquette
+## Télécharger la maquette Packet Tracer
 
-[Ouvrir ou télécharger la maquette Packet Tracer](maquette/Sup2Vinci%20-%20Projet_Reseau_VLAN_InterVLAN.pkt)
+La maquette Cisco Packet Tracer utilisée pour les tests VLAN et inter-VLAN est disponible ci-dessous.
 
-Nom du fichier :
+[![Télécharger la maquette Packet Tracer](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Maquette%20Packet%20Tracer-blue?logo=cisco)](maquette/Sup2Vinci%20-%20Projet_Reseau_VLAN_InterVLAN.pkt?raw=1)
 
-```text
-Sup2Vinci - Projet_Reseau_VLAN_InterVLAN.pkt
-```
+**Fichier :** `Sup2Vinci - Projet_Reseau_VLAN_InterVLAN.pkt`
 
-Cette maquette permet de consulter directement :
+Le fichier permet de consulter directement :
 
-- les équipements
-- les connexions
-- les VLAN
-- les trunks
+- la topologie réseau
+- les VLAN 10 et 20
+- les ports access
+- les trunks 802.1Q
 - les sous-interfaces de R1
+- le routage inter-VLAN
 - le plan d'adressage
-- les configurations utilisées pendant les tests
+- les configurations utilisées pour les tests
 
 ---
 
@@ -846,7 +845,7 @@ Preuve APRES
 
 Les preuves avant/après seront ajoutées après réalisation des incidents.
 
-![EN COURS](https://img.shields.io/badge/%C3%89tat-EN%20COURS-lightgrey)
+![EN COURS](https://img.shields.io/badge/%C3%A9tat-EN%20COURS-lightgrey)
 
 ---
 
@@ -957,42 +956,55 @@ Le badge affiché en haut du README indique le résultat du dernier contrôle au
 
 # 16. Rapports
 
-Les rapports détaillés du projet sont disponibles dans le dossier `rapports`.
+Les rapports détaillés du projet sont disponibles ci-dessous.
 
 ## Rapport Packet Tracer
 
-[Ouvrir ou télécharger le rapport Packet Tracer](rapports/01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf)
+Ce rapport présente la mise en place et la validation de la partie réseau du projet.
+
+[![Télécharger le rapport Packet Tracer](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Rapport%20Packet%20Tracer-blue?logo=cisco)](rapports/01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf?raw=1)
+
+**Fichier :** `01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf`
 
 Le rapport reprend :
 
-- VLAN 10 et VLAN 20
-- ports access
-- trunks
-- routage inter-VLAN
-- tests de connectivité
+- la topologie réseau
+- le plan d'adressage
+- les VLAN 10 et 20
+- les ports access
+- les trunks 802.1Q
+- la configuration de R1
+- le routage inter-VLAN
+- les commandes de contrôle
+- les tests de connectivité
+- les preuves de validation
 
 ---
 
 ## Rapport VMware
 
-[Ouvrir ou télécharger le rapport VMware](rapports/02_-_Benoit_CARRIC_Rapport_VMware.pdf)
+Ce rapport présente la mise en place et la validation de l'infrastructure systèmes sous VMware.
+
+[![Télécharger le rapport VMware](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Rapport%20VMware-blue?logo=vmware)](rapports/02_-_Benoit_CARRIC_Rapport_VMware.pdf?raw=1)
+
+**Fichier :** `02_-_Benoit_CARRIC_Rapport_VMware.pdf`
 
 Le rapport reprend :
 
-- infrastructure VMware
+- l'infrastructure VMware
 - pfSense
 - DC01
 - Active Directory
 - DNS
 - DHCP
 - FILE01
-- SMB
-- NTFS
-- AGDLP
-- GPO
+- les partages SMB
+- les droits NTFS
+- la méthode AGDLP
+- la GPO
 - CLIENT01
-- tests Alice et Bob
-- recette finale
+- les tests Alice et Bob
+- la recette finale
 
 ---
 
