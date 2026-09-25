@@ -2,7 +2,7 @@
 
 # Projet J3 - ESN-LAB-PERSO
 
-### Maquette Systèmes et Réseaux
+### Projet Systèmes et Réseaux
 
 **Benoît CARRIC**  
 **B3 SRC 2026-2027 - Sup de Vinci**
@@ -13,12 +13,21 @@
 
 ---
 
-## Présentation
+# Présentation
+
+Projet intégrateur Systèmes & Réseaux réalisé dans le cadre du Bootcamp SR.
+
+L'objectif est de construire, intégrer, diagnostiquer et documenter une infrastructure complète en appliquant la démarche utilisée pendant le projet :
+
+**Observer → Construire → Intégrer → Diagnostiquer → Prouver → Livrer**
 
 Ce dépôt correspond à mon travail personnel réalisé dans le cadre du Projet J3.
 
-Le but est de mettre en place et de vérifier une petite infrastructure systèmes et réseaux avec :
+Il regroupe la configuration de l'infrastructure, les contrôles réalisés, les preuves, les rapports ainsi que les fichiers permettant de reproduire et vérifier le projet.
 
+Les principaux éléments étudiés sont :
+
+- VMware et machines virtuelles
 - Active Directory
 - DNS
 - DHCP
@@ -30,10 +39,17 @@ Le but est de mettre en place et de vérifier une petite infrastructure système
 - trunks 802.1Q
 - routage inter-VLAN
 - tests d'accès utilisateurs
+- validation automatique des preuves avec Python
 
-Les captures utilisées pour les vérifications sont stockées dans le dossier `evidence`.
+Les captures sont conservées dans :
 
-### Légende des résultats
+```text
+evidence/
+```
+
+---
+
+## Légende des résultats
 
 ![PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen) Test conforme à l'attendu
 
@@ -41,34 +57,105 @@ Les captures utilisées pour les vérifications sont stockées dans le dossier `
 
 ![ECHEC](https://img.shields.io/badge/R%C3%A9sultat-ECHEC-red) Problème détecté
 
+![EN COURS](https://img.shields.io/badge/%C3%89tat-EN%20COURS-lightgrey) Élément restant à réaliser ou documenter
+
 ---
 
-# 1. Partie VMware
+# 1. Architecture du projet
 
-## Infrastructure
+Le projet est composé de deux parties :
 
-| Équipement | Rôle | Configuration |
-|---|---|---|
-| pfSense | Passerelle du lab | LAN 192.168.10.1/24 |
-| DC01 | AD DS / DNS / DHCP | 192.168.10.10/24 |
-| FILE01 | Serveur de fichiers | 192.168.10.20/24 |
-| CLIENT01 | Poste client | DHCP / domaine esnlab.local |
+- une infrastructure systèmes sous VMware
+- une infrastructure réseau sous Cisco Packet Tracer
 
-Domaine utilisé :
+---
+
+## 1.1 Infrastructure VMware
+
+Domaine Active Directory :
 
 ```text
 esnlab.local
 ```
 
-Les machines Windows sont placées dans le LAN Segment VMware `Projet J3`.
+| Équipement | Rôle | Adresse |
+|---|---|---|
+| pfSense | Passerelle du lab | 192.168.10.1/24 |
+| DC01 | AD DS / DNS / DHCP | 192.168.10.10/24 |
+| FILE01 | Serveur de fichiers | 192.168.10.20/24 |
+| CLIENT01 | Poste client domaine | DHCP |
+
+Les machines Windows utilisent le LAN Segment VMware :
+
+```text
+Projet J3
+```
+
+### Vue générale du lab
 
 <p align="center">
-  <img src="evidence/VMware/01_VMware_Lab.png" alt="Lab VMware" width="850">
+  <img src="evidence/VMware/01_VMware_Lab.png" alt="Vue générale du lab VMware" width="850">
 </p>
+
+**Lecture de la capture :**
+
+- les différentes VM du projet sont présentes
+- DC01 assure les services Active Directory, DNS et DHCP
+- FILE01 assure le rôle de serveur de fichiers
+- CLIENT01 représente le poste client du domaine
+- pfSense assure la passerelle du réseau VMware
 
 ---
 
-## 1.1 Paramètres des VM
+## 1.2 Infrastructure Packet Tracer
+
+La maquette réseau est séparée en deux VLAN.
+
+| VLAN | Usage | Réseau | Passerelle |
+|---|---|---|---|
+| VLAN 10 | Utilisateurs | 192.168.2.0/25 | 192.168.2.1 |
+| VLAN 20 | Serveurs | 192.168.2.128/25 | 192.168.2.129 |
+
+Le routage entre les deux VLAN est assuré par R1 avec des sous-interfaces 802.1Q.
+
+Adresse utilisée pour CLIENT01 :
+
+```text
+192.168.2.11/25
+```
+
+Adresse utilisée pour FILE01 :
+
+```text
+192.168.2.140/25
+```
+
+---
+
+# 2. Baseline et état de référence
+
+Avant les modifications, plusieurs informations sont conservées afin de disposer d'un état de référence.
+
+Le dossier :
+
+```text
+evidence/baseline/
+```
+
+contient :
+
+```text
+dns-before.txt
+ipconfig-all.txt
+net-adapters.txt
+route-print.txt
+```
+
+Ces fichiers permettent de conserver l'état réseau observé et de disposer d'éléments de comparaison lors des diagnostics.
+
+---
+
+## 2.1 Paramètres des machines virtuelles
 
 ### DC01
 
@@ -76,11 +163,21 @@ Les machines Windows sont placées dans le LAN Segment VMware `Projet J3`.
   <img src="evidence/VMware/02_DC01_Parametres_VM.png" alt="Paramètres DC01" width="850">
 </p>
 
+**Lecture de la capture :**
+
+- les ressources attribuées à DC01 sont visibles
+- la carte réseau virtuelle est reliée au réseau prévu pour le lab
+
 ### FILE01
 
 <p align="center">
   <img src="evidence/VMware/03_FILE01_Parametres_VM.png" alt="Paramètres FILE01" width="850">
 </p>
+
+**Lecture de la capture :**
+
+- FILE01 dispose des ressources nécessaires à son rôle
+- sa carte réseau est reliée au LAN du projet
 
 ### CLIENT01
 
@@ -88,43 +185,57 @@ Les machines Windows sont placées dans le LAN Segment VMware `Projet J3`.
   <img src="evidence/VMware/04_CLIENT01_Parametres_VM.png" alt="Paramètres CLIENT01" width="850">
 </p>
 
+**Lecture de la capture :**
+
+- CLIENT01 dispose des ressources nécessaires
+- le poste client utilise le même réseau de laboratoire que les serveurs
+
 ---
 
-## 1.2 Snapshots
+## 2.2 Snapshots et retour arrière
 
-Des snapshots ont été conservés pour pouvoir revenir à un état connu en cas de problème.
+Des snapshots VMware sont présents afin de permettre un retour rapide à un état précédent.
 
 ### DC01
 
 <p align="center">
-  <img src="evidence/VMware/06_DC01_Snapshot.png" alt="Snapshot DC01" width="850">
+  <img src="evidence/VMware/06_DC01_Snapshot.png" alt="Snapshots DC01" width="850">
 </p>
 
 ### FILE01
 
 <p align="center">
-  <img src="evidence/VMware/07_FILE01_Snapshot.png" alt="Snapshot FILE01" width="850">
+  <img src="evidence/VMware/07_FILE01_Snapshot.png" alt="Snapshots FILE01" width="850">
 </p>
 
 ### CLIENT01
 
 <p align="center">
-  <img src="evidence/VMware/08_CLIENT01_Snapshot.png" alt="Snapshot CLIENT01" width="850">
+  <img src="evidence/VMware/08_CLIENT01_Snapshot.png" alt="Snapshots CLIENT01" width="850">
 </p>
+
+**Lecture des captures :**
+
+- chaque machine possède un point de retour
+- ces points permettent de sécuriser les modifications réalisées dans le lab
+
+> Un snapshot VMware est un mécanisme de retour arrière rapide. Il ne constitue pas une sauvegarde indépendante car il reste dépendant des fichiers de la VM et du stockage de l'hôte.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-# 2. Active Directory et DNS
+# 3. Active Directory et DNS
 
-DC01 possède les rôles suivants :
+DC01 possède les rôles :
 
 - AD DS
 - DNS
 - DHCP
 
-Les commandes suivantes permettent de vérifier le domaine et les enregistrements SRV :
+L'objectif du contrôle est de vérifier que le domaine `esnlab.local` est résolu et que les services Active Directory sont localisables.
+
+Commandes utilisées :
 
 ```powershell
 Resolve-DnsName esnlab.local
@@ -134,22 +245,33 @@ nltest /dsgetdc:esnlab.local
 ```
 
 <p align="center">
-  <img src="evidence/VMware/09_DC01_DNS_SRV.png" alt="DNS et SRV" width="850">
+  <img src="evidence/VMware/09_DC01_DNS_SRV.png" alt="Contrôle DNS et SRV" width="850">
 </p>
 
-Le domaine `esnlab.local` est correctement résolu et DC01 est bien trouvé comme contrôleur de domaine.
+**Lecture de la capture :**
+
+- le domaine `esnlab.local` est résolu
+- les enregistrements SRV LDAP sont présents
+- les enregistrements SRV Kerberos sont présents
+- DC01 est localisé comme contrôleur de domaine
+
+Un contrôle est également effectué depuis CLIENT01.
 
 <p align="center">
-  <img src="evidence/VMware/24_CLIENT01_Reseau_DNS.png" alt="DNS CLIENT01" width="850">
+  <img src="evidence/VMware/24_CLIENT01_Reseau_DNS.png" alt="Contrôle réseau et DNS CLIENT01" width="850">
 </p>
+
+**Conclusion :**
+
+CLIENT01 utilise correctement le DNS du domaine et peut localiser les services Active Directory.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-# 3. Active Directory et groupes
+# 4. Active Directory - OU, utilisateurs et groupes
 
-Les OU principales sont :
+L'annuaire est organisé avec plusieurs unités d'organisation :
 
 - Compta
 - Support
@@ -157,41 +279,72 @@ Les OU principales sont :
 - Serveurs
 
 <p align="center">
-  <img src="evidence/VMware/10_AD_OU_Utilisateurs_Groupes.PNG" alt="OU et groupes" width="850">
+  <img src="evidence/VMware/10_AD_OU_Utilisateurs_Groupes.PNG" alt="OU utilisateurs et groupes" width="850">
 </p>
 
-## AGDLP
+**Lecture de la capture :**
 
-Les droits du partage Compta sont attribués avec des groupes.
+- les OU nécessaires au projet sont présentes
+- les utilisateurs utilisés pour les tests sont présents
+- les groupes nécessaires à la gestion des permissions sont créés
+
+---
+
+## 4.1 Méthode AGDLP
+
+La gestion des droits suit la logique AGDLP :
+
+```text
+Account
+   |
+   v
+Global Group
+   |
+   v
+Domain Local Group
+   |
+   v
+Permission
+```
+
+Dans le projet :
 
 ```text
 Alice
-  |
-  v
+   |
+   v
 GG_Compta
-  |
-  v
+   |
+   v
 DL_Partage_Compta_RW
-  |
-  v
+   |
+   v
 \\FILE01\Compta
 ```
 
 <p align="center">
-  <img src="evidence/VMware/11_AD_AGDLP.png" alt="AGDLP" width="850">
+  <img src="evidence/VMware/11_AD_AGDLP.png" alt="Chaîne AGDLP" width="850">
 </p>
 
-Alice appartient à `GG_Compta` et `GG_Compta` appartient au groupe local utilisé pour les droits du partage.
+**Lecture de la capture :**
+
+- Alice appartient à `GG_Compta`
+- `GG_Compta` appartient à `DL_Partage_Compta_RW`
+- les permissions sont attribuées au groupe local de domaine
+
+**Conclusion :**
+
+les droits ne sont pas attribués directement à l'utilisateur. Ils sont gérés par groupes.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-# 4. DHCP
+# 5. DHCP
 
-Le DHCP est installé sur DC01.
+Le service DHCP est installé sur DC01.
 
-Configuration utilisée :
+Configuration attendue pour CLIENT01 :
 
 ```text
 Réseau      : 192.168.10.0/24
@@ -200,29 +353,55 @@ DNS         : 192.168.10.10
 Domaine     : esnlab.local
 ```
 
-## Configuration sur DC01
+---
+
+## 5.1 Configuration DHCP sur DC01
 
 <p align="center">
-  <img src="evidence/VMware/12_DC01_DHCP.png" alt="DHCP DC01" width="850">
+  <img src="evidence/VMware/12_DC01_DHCP.png" alt="Configuration DHCP DC01" width="850">
 </p>
 
-## Configuration reçue par CLIENT01
+**Lecture de la capture :**
+
+- le serveur DHCP est présent
+- l'étendue est active
+- les paramètres distribués correspondent au réseau du lab
+
+---
+
+## 5.2 Configuration reçue par CLIENT01
 
 <p align="center">
-  <img src="evidence/VMware/13_CLIENT01_DHCP.png" alt="DHCP CLIENT01" width="850">
+  <img src="evidence/VMware/13_CLIENT01_DHCP.png" alt="Bail DHCP CLIENT01" width="850">
 </p>
 
-CLIENT01 reçoit bien une adresse IP, la passerelle et le DNS prévus.
+**Lecture de la capture :**
+
+CLIENT01 reçoit :
+
+- une adresse IPv4 du bon réseau
+- le masque attendu
+- la passerelle `192.168.10.1`
+- le serveur DNS `192.168.10.10`
+- le suffixe DNS `esnlab.local`
+
+**Conclusion :**
+
+le bail DHCP reçu par CLIENT01 est cohérent avec la configuration prévue.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-# 5. CLIENT01
+# 6. CLIENT01 et appartenance au domaine
 
-CLIENT01 est membre du domaine `esnlab.local`.
+CLIENT01 doit être membre du domaine :
 
-Commandes utilisées pour les vérifications :
+```text
+esnlab.local
+```
+
+Commandes utilisées :
 
 ```powershell
 ipconfig /all
@@ -231,63 +410,116 @@ nltest /dsgetdc:esnlab.local
 ```
 
 <p align="center">
-  <img src="evidence/VMware/14_CLIENT01_Domaine.png" alt="CLIENT01 domaine" width="850">
+  <img src="evidence/VMware/14_CLIENT01_Domaine.png" alt="CLIENT01 membre du domaine" width="850">
 </p>
 
+**Lecture de la capture :**
+
+- CLIENT01 appartient au domaine `esnlab.local`
+
+Contrôle réseau et DNS :
+
 <p align="center">
-  <img src="evidence/VMware/24_CLIENT01_Reseau_DNS.png" alt="CLIENT01 réseau DNS" width="850">
+  <img src="evidence/VMware/24_CLIENT01_Reseau_DNS.png" alt="CLIENT01 réseau et DNS" width="850">
 </p>
+
+**Conclusion :**
+
+CLIENT01 communique correctement avec l'infrastructure du domaine.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-# 6. FILE01 et partage Compta
+# 7. FILE01 et partage Compta
 
-FILE01 héberge les partages :
+FILE01 assure le rôle de serveur de fichiers.
+
+Partages utilisés :
 
 ```text
 \\FILE01\Partages
 \\FILE01\Compta
 ```
 
-## Partages
+---
+
+## 7.1 Partages présents
 
 <p align="center">
   <img src="evidence/VMware/15_FILE01_Partages.png" alt="Partages FILE01" width="850">
 </p>
 
-## Droits SMB
+**Lecture de la capture :**
+
+- le partage `Partages` est présent
+- le partage protégé `Compta` est présent
+
+---
+
+## 7.2 Permissions SMB
 
 <p align="center">
-  <img src="evidence/VMware/16_FILE01_SMB.png" alt="Droits SMB" width="850">
+  <img src="evidence/VMware/16_FILE01_SMB.png" alt="Permissions SMB" width="850">
 </p>
 
-## Droits NTFS
+**Lecture de la capture :**
+
+- les permissions de partage sont attribuées aux groupes prévus
+
+---
+
+## 7.3 Permissions NTFS
 
 <p align="center">
-  <img src="evidence/VMware/17_FILE01_Droits.png" alt="Droits NTFS" width="850">
+  <img src="evidence/VMware/17_FILE01_Droits.png" alt="Permissions NTFS" width="850">
 </p>
+
+**Lecture de la capture :**
+
+- les groupes disposent des droits correspondant à leur rôle
+- les permissions NTFS complètent les permissions de partage
+
+**Conclusion :**
+
+l'accès au partage Compta est contrôlé par les groupes Active Directory ainsi que par les permissions SMB et NTFS.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-# 7. GPO J2-Test
+# 8. GPO J2-Test
 
-La GPO `J2-Test` permet de monter le lecteur réseau `P:` vers :
+La GPO `J2-Test` permet de monter le lecteur réseau :
+
+```text
+P:
+```
+
+vers :
 
 ```text
 \\FILE01\Partages
 ```
 
-## Configuration de la GPO
+---
+
+## 8.1 Configuration de la GPO
 
 <p align="center">
-  <img src="evidence/VMware/18_GPO_J2_Test.png" alt="GPO J2-Test" width="850">
+  <img src="evidence/VMware/18_GPO_J2_Test.png" alt="Configuration GPO J2-Test" width="850">
 </p>
 
-## Vérification sur CLIENT01
+**Lecture de la capture :**
+
+- la GPO existe
+- le lecteur réseau est configuré vers le partage prévu
+
+---
+
+## 8.2 Vérification sur CLIENT01
+
+Commandes :
 
 ```powershell
 gpupdate /force
@@ -298,46 +530,80 @@ gpresult /r
   <img src="evidence/VMware/20_CLIENT01_GPO_Appliquee.png" alt="GPO appliquée" width="850">
 </p>
 
-## Lecteur P:
+**Lecture de la capture :**
+
+- la GPO `J2-Test` apparaît dans les stratégies appliquées
+
+---
+
+## 8.3 Lecteur réseau P:
 
 <p align="center">
-  <img src="evidence/VMware/21_CLIENT01_Lecteur_P.png" alt="Lecteur P" width="850">
+  <img src="evidence/VMware/21_CLIENT01_Lecteur_P.png" alt="Lecteur réseau P" width="850">
 </p>
+
+**Lecture de la capture :**
+
+le lecteur `P:` est bien présent sur CLIENT01.
+
+**Conclusion :**
+
+la GPO est présente sur le domaine et son application est confirmée côté client.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-# 8. Test des droits utilisateurs
+# 9. Test des droits utilisateurs
 
-## Alice
+Le partage testé est :
 
-Alice doit pouvoir accéder au partage Compta et écrire dedans.
+```text
+\\FILE01\Compta
+```
+
+Deux utilisateurs sont utilisés afin de vérifier les droits.
+
+---
+
+## 9.1 Alice - accès autorisé
+
+Alice appartient à la chaîne AGDLP autorisée.
+
+Commandes utilisées :
 
 ```powershell
 dir \\FILE01\Compta
 echo Test Alice > \\FILE01\Compta\preuve_alice.txt
+dir \\FILE01\Compta
 ```
 
 <p align="center">
   <img src="evidence/VMware/22_Alice_PASS.png" alt="Alice PASS" width="850">
 </p>
 
+**Lecture de la capture :**
+
+- Alice accède au partage
+- elle peut créer un fichier
+
+**Conclusion :**
+
+les permissions prévues pour Alice fonctionnent.
+
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-## Bob
+## 9.2 Bob - accès refusé
 
-Bob ne doit pas pouvoir accéder au partage Compta.
-
-Il n'appartient pas au groupe `GG_Compta`.
+Bob possède un compte du domaine mais ne fait pas partie du groupe `GG_Compta`.
 
 <p align="center">
-  <img src="evidence/VMware/29_AD_Bob_Hors_Compta.png" alt="Bob hors Compta" width="850">
+  <img src="evidence/VMware/29_AD_Bob_Hors_Compta.png" alt="Bob hors groupe Compta" width="850">
 </p>
 
-Test effectué :
+Commande utilisée :
 
 ```powershell
 dir \\FILE01\Compta
@@ -347,26 +613,33 @@ dir \\FILE01\Compta
   <img src="evidence/VMware/23_Bob_DENY.png" alt="Bob DENY" width="850">
 </p>
 
+**Lecture des captures :**
+
+- Bob n'est pas membre du groupe autorisé
+- l'accès au partage Compta lui est refusé
+
+**Conclusion :**
+
+le refus est le comportement attendu et confirme que les permissions sont correctement appliquées.
+
 ![Résultat DENY](https://img.shields.io/badge/R%C3%A9sultat-DENY-brightgreen)
 
-Le refus est le résultat attendu pour Bob.
+---
+
+# 10. Validation réseau Packet Tracer
+
+La partie réseau vérifie :
+
+- VLAN 10
+- VLAN 20
+- ports access
+- trunks 802.1Q
+- routage inter-VLAN
+- tests de connectivité
 
 ---
 
-# 9. Partie Packet Tracer
-
-## Plan d'adressage
-
-| Réseau | Adresse | Passerelle |
-|---|---|---|
-| VLAN 10 - Utilisateurs | 192.168.2.0/25 | 192.168.2.1 |
-| VLAN 20 - Serveurs | 192.168.2.128/25 | 192.168.2.129 |
-
-Le routage entre les deux VLAN est réalisé par R1.
-
----
-
-## 9.1 SW1
+## 10.1 SW1 - VLAN et trunk
 
 Commandes utilisées :
 
@@ -376,16 +649,25 @@ show interfaces trunk
 ```
 
 <p align="center">
-  <img src="evidence/PacketTracer/01%20-%20CTRL%20-%20SW1.png" alt="SW1" width="850">
+  <img src="evidence/PacketTracer/01%20-%20CTRL%20-%20SW1.png" alt="Contrôle SW1" width="850">
 </p>
 
-Le port utilisateur est dans le VLAN 10 et le trunk transporte les VLAN 10 et 20.
+**Lecture de la capture :**
+
+- le VLAN 10 est présent
+- le port utilisateur appartient au VLAN 10
+- le lien entre SW1 et SW2 fonctionne en trunk
+- les VLAN 10 et 20 sont transportés
+
+**Conclusion :**
+
+SW1 est correctement configuré.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-## 9.2 SW2
+## 10.2 SW2 - VLAN et trunks
 
 Commandes utilisées :
 
@@ -395,16 +677,24 @@ show interfaces trunk
 ```
 
 <p align="center">
-  <img src="evidence/PacketTracer/02%20-%20CTRL%20-%20SW2.png" alt="SW2" width="850">
+  <img src="evidence/PacketTracer/02%20-%20CTRL%20-%20SW2.png" alt="Contrôle SW2" width="850">
 </p>
 
-SW2 transporte les VLAN 10 et 20 entre SW1 et R1.
+**Lecture de la capture :**
+
+- le port serveur appartient au VLAN 20
+- les trunks sont actifs
+- les VLAN 10 et 20 sont transportés
+
+**Conclusion :**
+
+SW2 assure correctement le transport des VLAN.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-## 9.3 R1
+## 10.3 R1 - routage inter-VLAN
 
 Commandes utilisées :
 
@@ -414,21 +704,24 @@ show ip route
 ```
 
 <p align="center">
-  <img src="evidence/PacketTracer/03%20-%20CTRL%20-%20R1.png" alt="R1" width="850">
+  <img src="evidence/PacketTracer/03%20-%20CTRL%20-%20R1.png" alt="Contrôle R1" width="850">
 </p>
 
-Les réseaux suivants apparaissent comme directement connectés sur R1 :
+**Lecture de la capture :**
 
-```text
-192.168.2.0/25
-192.168.2.128/25
-```
+- les sous-interfaces utilisées pour les VLAN sont actives
+- `192.168.2.0/25` est directement connecté
+- `192.168.2.128/25` est directement connecté
+
+**Conclusion :**
+
+R1 possède les routes nécessaires au routage entre les VLAN 10 et 20.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-## 9.4 Tests de ping
+## 10.4 Tests de connectivité
 
 Tests réalisés depuis CLIENT01 :
 
@@ -439,58 +732,167 @@ ping 192.168.2.140
 ```
 
 <p align="center">
-  <img src="evidence/PacketTracer/04%20-%20CTRL%20-%20PC%20CLIENT%20-%20PING.png" alt="Ping CLIENT01" width="850">
+  <img src="evidence/PacketTracer/04%20-%20CTRL%20-%20PC%20CLIENT%20-%20PING.png" alt="Tests de ping" width="850">
 </p>
 
-Les trois tests fonctionnent sans perte de paquets.
+**Lecture de la capture :**
+
+- la passerelle VLAN 10 répond
+- la passerelle VLAN 20 répond
+- FILE01 répond
+- aucune perte de paquets n'est constatée
+
+**Conclusion :**
+
+la communication entre les deux VLAN fonctionne.
 
 ![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
 
 ---
 
-# 10. Baseline
+# 11. Maquette Cisco Packet Tracer
 
-Les fichiers de référence sont conservés dans :
+Le fichier Packet Tracer utilisé pour la partie réseau est disponible directement dans le dépôt.
+
+## Télécharger la maquette
+
+[Ouvrir ou télécharger la maquette Packet Tracer](maquette/Sup2Vinci%20-%20Projet_Reseau_VLAN_InterVLAN.pkt)
+
+Nom du fichier :
 
 ```text
-evidence/baseline/
+Sup2Vinci - Projet_Reseau_VLAN_InterVLAN.pkt
 ```
 
-Fichiers présents :
+Cette maquette permet de consulter directement :
 
-```text
-dns-before.txt
-ipconfig-all.txt
-net-adapters.txt
-route-print.txt
-```
-
-Ils permettent de garder une trace de l'état réseau relevé pendant le projet.
+- les équipements
+- les connexions
+- les VLAN
+- les trunks
+- les sous-interfaces de R1
+- le plan d'adressage
+- les configurations utilisées pendant les tests
 
 ---
 
-# 11. Recette finale
+# 12. Sauvegarde et retour arrière
 
-| Test | Attendu | Résultat |
+Les snapshots VMware servent actuellement de points de retour rapides.
+
+Ils ne remplacent pas une sauvegarde indépendante.
+
+Une solution de sauvegarde Windows sera mise en place séparément.
+
+L'objectif sera de vérifier :
+
+```text
+Etat initial
+     |
+     v
+Sauvegarde
+     |
+     v
+Modification / suppression
+     |
+     v
+Restauration
+     |
+     v
+Contrôle du résultat
+```
+
+Aucun résultat PASS ne sera déclaré avant un véritable test de restauration.
+
+![EN COURS](https://img.shields.io/badge/%C3%89tat-EN%20COURS-lightgrey)
+
+---
+
+# 13. Incidents et diagnostic
+
+Le sujet prévoit une phase de diagnostic avec des pannes limitées et contrôlées.
+
+La méthode utilisée sera :
+
+```text
+Etat sain
+   |
+   v
+Preuve AVANT
+   |
+   v
+Incident
+   |
+   v
+Diagnostic
+   |
+   v
+Correction minimale
+   |
+   v
+Même test
+   |
+   v
+Preuve APRES
+```
+
+| Incident | Contrôle | État |
 |---|---|---|
-| Boot / état des VM | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| DNS domaine / SRV | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Bail DHCP cohérent | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Routage inter-VLAN | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Alice vers Compta | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Bob vers Compta | DENY | ![DENY](https://img.shields.io/badge/DENY-brightgreen) |
+| CLIENT01 joint DC01 par IP mais pas `esnlab.local` | DNS / Resolve-DnsName | À réaliser |
+| GPO J2-Test absente | gpresult / portée GPO | À réaliser |
+| Ping inter-VLAN KO | VLAN / trunk / route | À réaliser |
+| Bail DHCP incohérent | scope / options / renouvellement | À réaliser |
+| Mauvais média de démarrage VM | boot / rollback | À réaliser |
 
-Le `DENY` de Bob est conforme au résultat attendu.
+Les preuves avant/après seront ajoutées après réalisation des incidents.
+
+![EN COURS](https://img.shields.io/badge/%C3%89tat-EN%20COURS-lightgrey)
 
 ---
 
-# 12. Vérification des preuves avec Python
+# 14. Recette actuelle
 
-Le fichier `evidence.json` contient la liste des principales preuves utilisées pour la recette.
+| Test | Attendu | Observé | Résultat |
+|---|---|---|---|
+| Boot / état des VM | PASS | VM opérationnelles et snapshots présents | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| DNS domaine / SRV | PASS | Domaine et services AD localisés | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Bail DHCP cohérent | PASS | IP, passerelle et DNS cohérents | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Routage inter-VLAN | PASS | Routes présentes et pings réussis | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Alice vers Compta | PASS | Accès et écriture autorisés | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Bob vers Compta | DENY | Accès refusé | ![DENY](https://img.shields.io/badge/DENY-brightgreen) |
 
-Le script `check_evidence.py` vérifie que les fichiers déclarés sont bien présents dans le dépôt.
+Le `DENY` de Bob correspond au comportement attendu.
 
-## Lancer le script en local
+---
+
+# 15. Vérification automatique avec Python
+
+Le fichier :
+
+```text
+evidence.json
+```
+
+référence les principales preuves utilisées pour les tests.
+
+Le script :
+
+```text
+check_evidence.py
+```
+
+vérifie :
+
+- la présence du fichier JSON
+- les tests déclarés
+- les résultats attendus
+- les résultats observés
+- les verdicts
+- la présence des fichiers de preuve
+
+---
+
+## 15.1 Exécution locale
 
 Cloner le dépôt :
 
@@ -499,7 +901,7 @@ git clone https://github.com/Ptite3ulle/ESN-LAB-PERSO.git
 cd ESN-LAB-PERSO
 ```
 
-Lancer le contrôle :
+Exécuter :
 
 ```powershell
 py check_evidence.py
@@ -511,7 +913,7 @@ ou :
 python check_evidence.py
 ```
 
-Exemple de résultat :
+Résultat attendu :
 
 ```text
 === RESULTAT : PASS ===
@@ -527,11 +929,15 @@ Si une preuve est absente :
 
 ---
 
-## Vérification avec GitHub Actions
+## 15.2 GitHub Actions
 
-La vérification peut aussi être lancée directement depuis GitHub.
+Le workflow est disponible dans :
 
-Dans le dépôt :
+```text
+.github/workflows/check-evidence.yml
+```
+
+Il peut être lancé depuis :
 
 ```text
 Actions
@@ -539,51 +945,58 @@ Actions
 > Run workflow
 ```
 
-Le workflow exécute :
+GitHub exécute alors :
 
 ```text
 python check_evidence.py
 ```
 
-Le contrôle est également lancé automatiquement lors d'une modification des preuves, de `evidence.json` ou de `check_evidence.py` sur la branche `main`.
+Le badge affiché en haut du README indique le résultat du dernier contrôle automatique.
 
 ---
 
-# 13. Rapports
+# 16. Rapports
 
-Les rapports complets sont disponibles dans le dossier `rapports`.
+Les rapports détaillés du projet sont disponibles dans le dossier `rapports`.
 
 ## Rapport Packet Tracer
 
 [Ouvrir ou télécharger le rapport Packet Tracer](rapports/01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf)
 
-Contenu :
+Le rapport reprend :
 
 - VLAN 10 et VLAN 20
+- ports access
 - trunks
 - routage inter-VLAN
 - tests de connectivité
+
+---
 
 ## Rapport VMware
 
 [Ouvrir ou télécharger le rapport VMware](rapports/02_-_Benoit_CARRIC_Rapport_VMware.pdf)
 
-Contenu :
+Le rapport reprend :
 
-- VMware
+- infrastructure VMware
+- pfSense
+- DC01
 - Active Directory
 - DNS
 - DHCP
-- GPO
 - FILE01
-- droits SMB et NTFS
+- SMB
+- NTFS
 - AGDLP
+- GPO
+- CLIENT01
 - tests Alice et Bob
 - recette finale
 
 ---
 
-# 14. Organisation du dépôt
+# 17. Organisation du dépôt
 
 ```text
 ESN-LAB-PERSO
@@ -596,40 +1009,95 @@ ESN-LAB-PERSO
 |   `-- workflows
 |       `-- check-evidence.yml
 |
+|-- maquette
+|   `-- Sup2Vinci - Projet_Reseau_VLAN_InterVLAN.pkt
+|
 |-- rapports
 |   |-- 01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf
-|   `-- 02_-_Benoit_CARRIC_Rapport_VMware.pdf
+|   |-- 02_-_Benoit_CARRIC_Rapport_VMware.pdf
+|   `-- README.md
 |
 `-- evidence
+    |
     |-- baseline
+    |   |-- dns-before.txt
+    |   |-- ipconfig-all.txt
+    |   |-- net-adapters.txt
+    |   `-- route-print.txt
+    |
     |-- PacketTracer
+    |   |-- 01 - CTRL - SW1.png
+    |   |-- 02 - CTRL - SW2.png
+    |   |-- 03 - CTRL - R1.png
+    |   |-- 04 - CTRL - PC CLIENT - PING.png
+    |   `-- README.md
+    |
     `-- VMware
+        |-- captures de validation
+        `-- README.md
 ```
 
 ---
 
-# 15. Résultat du projet
+# 18. Restitution
 
-Les différents contrôles réalisés permettent de vérifier :
+La restitution finale doit présenter le projet en environ 90 secondes.
 
-- le fonctionnement des VM
+La structure prévue est :
+
+```text
+Symptôme
+   |
+   v
+Première couche en défaut
+   |
+   v
+Correction minimale
+   |
+   v
+Preuve avant / après
+   |
+   v
+Limite du test
+```
+
+Cette partie sera finalisée après la réalisation des incidents.
+
+![EN COURS](https://img.shields.io/badge/%C3%89tat-EN%20COURS-lightgrey)
+
+---
+
+# État actuel du projet
+
+La partie construction et intégration est actuellement opérationnelle.
+
+Les contrôles réalisés valident :
+
+- les VM
 - les snapshots
 - Active Directory
 - DNS
 - DHCP
-- la GPO
-- les partages SMB
-- les droits NTFS
-- la méthode AGDLP
-- les VLAN
-- les trunks
-- le routage inter-VLAN
-- l'accès autorisé pour Alice
-- le refus d'accès pour Bob
+- CLIENT01 dans le domaine
+- GPO
+- FILE01
+- SMB
+- NTFS
+- AGDLP
+- Alice PASS
+- Bob DENY
+- VLAN 10 et VLAN 20
+- trunks
+- routage inter-VLAN
+- tests de connectivité
+- validation Python des preuves
 
-Les preuves restent disponibles dans le dépôt et peuvent être contrôlées avec `check_evidence.py`.
+Restent principalement à réaliser :
 
-![Résultat PASS](https://img.shields.io/badge/RESULTAT%20GLOBAL-PASS-brightgreen)
+- la sauvegarde et le test de restauration
+- les incidents contrôlés
+- les preuves avant/après
+- la restitution finale
 
 ---
 
