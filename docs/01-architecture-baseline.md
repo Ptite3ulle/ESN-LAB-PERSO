@@ -64,7 +64,7 @@ Projet J3
 #### Vue générale du lab
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Vue générale du lab VMware</strong></summary>
+<summary><strong>📷 Capture - Vue générale du lab VMware</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -139,7 +139,7 @@ Ces fichiers permettent de conserver l'état réseau observé et de disposer d'�
 #### DC01
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Paramètres DC01</strong></summary>
+<summary><strong>📷 Capture - Paramètres DC01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -157,7 +157,7 @@ Ces fichiers permettent de conserver l'état réseau observé et de disposer d'�
 #### FILE01
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Paramètres FILE01</strong></summary>
+<summary><strong>📷 Capture - Paramètres FILE01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -175,7 +175,7 @@ Ces fichiers permettent de conserver l'état réseau observé et de disposer d'�
 #### CLIENT01
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Paramètres CLIENT01</strong></summary>
+<summary><strong>📷 Capture - Paramètres CLIENT01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -199,7 +199,7 @@ Des snapshots VMware sont présents afin de permettre un retour rapide à un ét
 #### DC01
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Snapshots DC01</strong></summary>
+<summary><strong>📷 Capture - Snapshots DC01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -212,7 +212,7 @@ Des snapshots VMware sont présents afin de permettre un retour rapide à un ét
 #### FILE01
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Snapshots FILE01</strong></summary>
+<summary><strong>📷 Capture - Snapshots FILE01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -225,7 +225,7 @@ Des snapshots VMware sont présents afin de permettre un retour rapide à un ét
 #### CLIENT01
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Snapshots CLIENT01</strong></summary>
+<summary><strong>📷 Capture - Snapshots CLIENT01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -249,4 +249,5 @@ Des snapshots VMware sont présents afin de permettre un retour rapide à un ét
 ---
 
 [Accueil](../README.md) | [Active Directory & DNS →](02-active-directory-dns.md)
+
 

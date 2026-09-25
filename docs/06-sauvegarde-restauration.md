@@ -26,7 +26,7 @@ Partage utilisé :
 Windows Server Backup a été installé sur `DC01`.
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Windows Server Backup installé</strong></summary>
+<summary><strong>📷 Capture - Windows Server Backup installé</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -49,7 +49,7 @@ preuve.txt
 ```
 
 <details>
-<summary><strong>🔵 ETAT AVANT - AFFICHER - Répertoire de test avant sauvegarde</strong></summary>
+<summary><strong>🔵 État avant - Répertoire de test avant sauvegarde</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -68,7 +68,7 @@ PREUVE SAUVEGARDE PROJET J3
 Le hash SHA256 du fichier est relevé avant sauvegarde afin de pouvoir vérifier son intégrité après restauration.
 
 <details>
-<summary><strong>🔵 ETAT AVANT - AFFICHER - Hash avant sauvegarde</strong></summary>
+<summary><strong>🔵 État avant - Hash avant sauvegarde</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -89,7 +89,7 @@ wbadmin start backup -backupTarget:\\FILE01\Backups$ -include:C:\TEST_BACKUP -vs
 ```
 
 <details>
-<summary><strong>✅ PREUVE PASS - AFFICHER - Sauvegarde WBAdmin réussie</strong></summary>
+<summary><strong>✅ Preuve PASS - Sauvegarde WBAdmin réussie</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -121,7 +121,7 @@ Test-Path "C:\TEST_BACKUP\preuve.txt"
 ```
 
 <details>
-<summary><strong>🔵 ETAT AVANT - AFFICHER - Fichier supprimé avant restauration</strong></summary>
+<summary><strong>🔵 État avant - Fichier supprimé avant restauration</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -150,7 +150,7 @@ wbadmin get versions -backupTarget:\\FILE01\Backups$
 ```
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Version de sauvegarde WBAdmin</strong></summary>
+<summary><strong>📷 Capture - Version de sauvegarde WBAdmin</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -167,7 +167,7 @@ wbadmin get items -version:09/25/2026-20:17 -backupTarget:\\FILE01\Backups$ -mac
 ```
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Contenu de la sauvegarde WBAdmin</strong></summary>
+<summary><strong>📷 Capture - Contenu de la sauvegarde WBAdmin</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -195,7 +195,7 @@ Get-FileHash "C:\TEST_BACKUP\preuve.txt"
 ```
 
 <details>
-<summary><strong>✅ PREUVE PASS - AFFICHER - Restauration réussie</strong></summary>
+<summary><strong>✅ Preuve PASS - Restauration réussie</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -239,4 +239,5 @@ est validé.
 ---
 
 [← Packet Tracer](05-packet-tracer.md) | [Accueil](../README.md) | [Incidents & diagnostic →](07-incidents/README.md)
+
 

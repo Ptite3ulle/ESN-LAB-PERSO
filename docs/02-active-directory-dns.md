@@ -27,7 +27,7 @@ nltest /dsgetdc:esnlab.local
 ```
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Contrôle DNS et SRV</strong></summary>
+<summary><strong>📷 Capture - Contrôle DNS et SRV</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -47,7 +47,7 @@ nltest /dsgetdc:esnlab.local
 Un contrôle est également effectué depuis CLIENT01.
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Contrôle réseau et DNS CLIENT01</strong></summary>
+<summary><strong>📷 Capture - Contrôle réseau et DNS CLIENT01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -77,7 +77,7 @@ L'annuaire est organisé avec plusieurs unités d'organisation :
 - Serveurs
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - OU utilisateurs et groupes</strong></summary>
+<summary><strong>📷 Capture - OU utilisateurs et groupes</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -128,7 +128,7 @@ DL_Partage_Compta_RW
 ```
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Chaîne AGDLP</strong></summary>
+<summary><strong>📷 Capture - Chaîne AGDLP</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -155,4 +155,5 @@ les droits ne sont pas attribués directement à l'utilisateur. Ils sont gérés
 ---
 
 [← Architecture & baseline](01-architecture-baseline.md) | [Accueil](../README.md) | [DHCP, CLIENT01 & GPO →](03-dhcp-client-gpo.md)
+
 

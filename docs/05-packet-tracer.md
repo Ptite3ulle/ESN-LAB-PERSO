@@ -30,7 +30,7 @@ show interfaces trunk
 ```
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Contrôle SW1</strong></summary>
+<summary><strong>📷 Capture - Contrôle SW1</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -65,7 +65,7 @@ show interfaces trunk
 ```
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Contrôle SW2</strong></summary>
+<summary><strong>📷 Capture - Contrôle SW2</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -99,7 +99,7 @@ show ip route
 ```
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Contrôle R1</strong></summary>
+<summary><strong>📷 Capture - Contrôle R1</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -134,7 +134,7 @@ ping 192.168.2.140
 ```
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Tests de ping</strong></summary>
+<summary><strong>📷 Capture - Tests de ping</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -187,4 +187,5 @@ Le fichier permet de consulter directement :
 ---
 
 [← FILE01 & droits](04-file01-droits.md) | [Accueil](../README.md) | [Sauvegarde & restauration →](06-sauvegarde-restauration.md)
+
 

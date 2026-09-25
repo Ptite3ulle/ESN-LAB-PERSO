@@ -8,12 +8,15 @@
 **B3 SRC 2026-2027 - Sup de Vinci**
 
 [![GitHub Actions](https://github.com/Ptite3ulle/ESN-LAB-PERSO/actions/workflows/check-evidence.yml/badge.svg)](https://github.com/Ptite3ulle/ESN-LAB-PERSO/actions/workflows/check-evidence.yml)
-![Recette](https://img.shields.io/badge/RECETTE-PASS-brightgreen)
-![Incidents](https://img.shields.io/badge/INCIDENTS-5%2F5-brightgreen)
-![Sauvegarde](https://img.shields.io/badge/RESTAURATION-PASS-brightgreen)
-![Domaine](https://img.shields.io/badge/DOMAINE-esnlab.local-blue)
+[![Recette](https://img.shields.io/badge/RECETTE-PASS-brightgreen)](docs/08-recette-validation.md)
+[![Incidents](https://img.shields.io/badge/INCIDENTS-5%2F5-brightgreen)](docs/07-incidents/README.md)
+[![Sauvegarde](https://img.shields.io/badge/RESTAURATION-PASS-brightgreen)](docs/06-sauvegarde-restauration.md)
+[![Domaine](https://img.shields.io/badge/DOMAINE-esnlab.local-blue)](docs/02-active-directory-dns.md)
 
 </div>
+<p align="center">
+  <sub>Tableau de bord - cliquer sur un statut pour ouvrir la section correspondante</sub>
+</p>
 
 ---
 
@@ -96,4 +99,6 @@ Toutes les preuves sont presentes et les verdicts sont coherents.
 **Benoît CARRIC - B3 SRC 2026-2027 - Sup de Vinci**
 
 </div>
+
+
 

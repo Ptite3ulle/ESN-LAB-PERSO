@@ -9,7 +9,7 @@
 CLIENT01 est volontairement démarré sur l'image ISO Windows au lieu de son disque système.
 
 <details>
-<summary><strong>⚠️ INCIDENT - AFFICHER - Mauvais média de démarrage</strong></summary>
+<summary><strong>⚠️ Incident contrôlé - Mauvais média de démarrage</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -30,7 +30,7 @@ Aucune installation n'est lancée.
 Le média ISO est retiré de la chaîne de démarrage et CLIENT01 redémarre normalement sur son disque système.
 
 <details>
-<summary><strong>✅ PREUVE PASS - AFFICHER - Boot après correction</strong></summary>
+<summary><strong>✅ Preuve PASS - Boot après correction</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -51,4 +51,5 @@ la VM redémarre sur son système Windows normal et retrouve le domaine `ESNLAB`
 ---
 
 [← DHCP](04-dhcp.md) | [Incidents](README.md) | [Accueil](../../README.md) | [Synthèse →](README.md)
+
 

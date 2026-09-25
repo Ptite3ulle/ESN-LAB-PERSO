@@ -15,7 +15,7 @@ CLIENT01 utilise normalement :
 comme serveur DNS.
 
 <details>
-<summary><strong>🔵 ETAT AVANT - AFFICHER - DNS avant incident</strong></summary>
+<summary><strong>🔵 État avant - DNS avant incident</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -44,7 +44,7 @@ Resolve-DnsName esnlab.local
 ```
 
 <details>
-<summary><strong>⚠️ INCIDENT - AFFICHER - Incident DNS</strong></summary>
+<summary><strong>⚠️ Incident contrôlé - Incident DNS</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -78,7 +78,7 @@ nltest /dsgetdc:esnlab.local
 ```
 
 <details>
-<summary><strong>✅ PREUVE PASS - AFFICHER - DNS après correction</strong></summary>
+<summary><strong>✅ Preuve PASS - DNS après correction</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -99,4 +99,5 @@ le DNS `192.168.10.10` est de nouveau utilisé et la résolution fonctionne.
 ---
 
 [← Synthèse](README.md) | [Incidents](README.md) | [Accueil](../../README.md) | [GPO →](02-gpo.md)
+
 

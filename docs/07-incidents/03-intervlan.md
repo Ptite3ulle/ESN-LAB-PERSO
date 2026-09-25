@@ -9,7 +9,7 @@
 Sur R1, les sous-interfaces VLAN sont actives.
 
 <details>
-<summary><strong>🔵 ETAT AVANT - AFFICHER - R1 avant incident</strong></summary>
+<summary><strong>🔵 État avant - R1 avant incident</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -34,7 +34,7 @@ end
 Le test de communication vers FILE01 échoue.
 
 <details>
-<summary><strong>⚠️ INCIDENT - AFFICHER - Incident inter-VLAN</strong></summary>
+<summary><strong>⚠️ Incident contrôlé - Incident inter-VLAN</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -59,7 +59,7 @@ end
 Puis le même test est relancé.
 
 <details>
-<summary><strong>✅ PREUVE PASS - AFFICHER - Inter-VLAN après correction</strong></summary>
+<summary><strong>✅ Preuve PASS - Inter-VLAN après correction</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -80,4 +80,5 @@ la communication inter-VLAN fonctionne de nouveau.
 ---
 
 [← GPO](02-gpo.md) | [Incidents](README.md) | [Accueil](../../README.md) | [DHCP →](04-dhcp.md)
+
 

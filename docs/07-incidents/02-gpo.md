@@ -9,7 +9,7 @@
 Avant l'incident, `gpresult /r` montre que `J2-Test` est appliquée.
 
 <details>
-<summary><strong>🔵 ETAT AVANT - AFFICHER - GPO avant incident</strong></summary>
+<summary><strong>🔵 État avant - GPO avant incident</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -24,7 +24,7 @@ Avant l'incident, `gpresult /r` montre que `J2-Test` est appliquée.
 Le lien de la GPO `J2-Test` est volontairement désactivé dans la console de gestion des stratégies de groupe.
 
 <details>
-<summary><strong>⚠️ INCIDENT - AFFICHER - Lien GPO désactivé</strong></summary>
+<summary><strong>⚠️ Incident contrôlé - Lien GPO désactivé</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -42,7 +42,7 @@ gpresult /r
 ```
 
 <details>
-<summary><strong>⚠️ INCIDENT - AFFICHER - GPO absente après incident</strong></summary>
+<summary><strong>⚠️ Incident contrôlé - GPO absente après incident</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -66,7 +66,7 @@ gpresult /r
 ```
 
 <details>
-<summary><strong>✅ PREUVE PASS - AFFICHER - GPO après correction</strong></summary>
+<summary><strong>✅ Preuve PASS - GPO après correction</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -87,4 +87,5 @@ gpresult /r
 ---
 
 [← DNS](01-dns.md) | [Incidents](README.md) | [Accueil](../../README.md) | [Inter-VLAN →](03-intervlan.md)
+
 

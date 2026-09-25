@@ -35,3 +35,4 @@ La sauvegarde est stockée sur FILE01 dans le même laboratoire VMware. Elle val
 
 [← Livrables](09-livrables.md) | [Accueil](../README.md)
 
+

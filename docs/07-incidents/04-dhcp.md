@@ -21,7 +21,7 @@ ipconfig
 ```
 
 <details>
-<summary><strong>⚠️ INCIDENT - AFFICHER - Incident DHCP</strong></summary>
+<summary><strong>⚠️ Incident contrôlé - Incident DHCP</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -62,7 +62,7 @@ ipconfig
 ```
 
 <details>
-<summary><strong>✅ PREUVE PASS - AFFICHER - DHCP après correction</strong></summary>
+<summary><strong>✅ Preuve PASS - DHCP après correction</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -87,4 +87,5 @@ CLIENT01 reçoit de nouveau la passerelle correcte :
 ---
 
 [← Inter-VLAN](03-intervlan.md) | [Incidents](README.md) | [Accueil](../../README.md) | [Boot →](05-boot.md)
+
 

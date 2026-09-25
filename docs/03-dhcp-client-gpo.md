@@ -25,7 +25,7 @@ Domaine     : esnlab.local
 ### 5.1 Configuration DHCP sur DC01
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Configuration DHCP DC01</strong></summary>
+<summary><strong>📷 Capture - Configuration DHCP DC01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -46,7 +46,7 @@ Domaine     : esnlab.local
 ### 5.2 Configuration reçue par CLIENT01
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Bail DHCP CLIENT01</strong></summary>
+<summary><strong>📷 Capture - Bail DHCP CLIENT01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -93,7 +93,7 @@ nltest /dsgetdc:esnlab.local
 ```
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - CLIENT01 membre du domaine</strong></summary>
+<summary><strong>📷 Capture - CLIENT01 membre du domaine</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -110,7 +110,7 @@ nltest /dsgetdc:esnlab.local
 Contrôle réseau et DNS :
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - CLIENT01 réseau et DNS</strong></summary>
+<summary><strong>📷 Capture - CLIENT01 réseau et DNS</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -149,7 +149,7 @@ vers :
 ### 8.1 Configuration de la GPO
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Configuration GPO J2-Test</strong></summary>
+<summary><strong>📷 Capture - Configuration GPO J2-Test</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -176,7 +176,7 @@ gpresult /r
 ```
 
 <details>
-<summary><strong>✅ PREUVE PASS - AFFICHER - GPO appliquée</strong></summary>
+<summary><strong>📷 Capture - GPO appliquée</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -195,7 +195,7 @@ gpresult /r
 ### 8.3 Lecteur réseau P:
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Lecteur réseau P</strong></summary>
+<summary><strong>📷 Capture - Lecteur réseau P</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -220,4 +220,5 @@ la GPO est présente sur le domaine et son application est confirmée côté cli
 ---
 
 [← Active Directory & DNS](02-active-directory-dns.md) | [Accueil](../README.md) | [FILE01 & droits →](04-file01-droits.md)
+
 

@@ -23,7 +23,7 @@ Partages utilisés :
 ### 7.1 Partages présents
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Partages FILE01</strong></summary>
+<summary><strong>📷 Capture - Partages FILE01</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -43,7 +43,7 @@ Partages utilisés :
 ### 7.2 Permissions SMB
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Permissions SMB</strong></summary>
+<summary><strong>📷 Capture - Permissions SMB</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -62,7 +62,7 @@ Partages utilisés :
 ### 7.3 Permissions NTFS
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Permissions NTFS</strong></summary>
+<summary><strong>📷 Capture - Permissions NTFS</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -112,7 +112,7 @@ dir \\FILE01\Compta
 ```
 
 <details>
-<summary><strong>✅ PREUVE PASS - AFFICHER - Alice PASS</strong></summary>
+<summary><strong>✅ Preuve PASS - Alice PASS</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -140,7 +140,7 @@ les permissions prévues pour Alice fonctionnent.
 Bob possède un compte du domaine mais ne fait pas partie du groupe `GG_Compta`.
 
 <details>
-<summary><strong>📸 CAPTURE - AFFICHER - Bob hors groupe Compta</strong></summary>
+<summary><strong>📷 Capture - Bob hors groupe Compta</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -157,7 +157,7 @@ dir \\FILE01\Compta
 ```
 
 <details>
-<summary><strong>✅ DENY ATTENDU - AFFICHER - Bob DENY</strong></summary>
+<summary><strong>✅ DENY attendu - Bob DENY</strong> &nbsp; <kbd>Afficher / masquer</kbd></summary>
 
 <br>
 
@@ -183,4 +183,5 @@ le refus est le comportement attendu et confirme que les permissions sont correc
 ---
 
 [← DHCP, CLIENT01 & GPO](03-dhcp-client-gpo.md) | [Accueil](../README.md) | [Packet Tracer →](05-packet-tracer.md)
+
 
