@@ -756,9 +756,7 @@ Le fichier Packet Tracer utilisé pour la partie réseau est disponible directem
 
 ## Télécharger la maquette Packet Tracer
 
-La maquette Cisco Packet Tracer utilisée pour les tests VLAN et inter-VLAN est disponible ci-dessous.
-
-[![Télécharger la maquette Packet Tracer](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Maquette%20Packet%20Tracer-blue?logo=cisco)](maquette/Sup2Vinci%20-%20Projet_Reseau_VLAN_InterVLAN.pkt?raw=1)
+[![Télécharger la maquette Packet Tracer](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Maquette%20Packet%20Tracer-blue?logo=cisco)](https://github.com/Ptite3ulle/ESN-LAB-PERSO/raw/refs/heads/main/maquette/Sup2Vinci%20-%20Projet_Reseau_VLAN_InterVLAN.pkt)
 
 **Fichier :** `Sup2Vinci - Projet_Reseau_VLAN_InterVLAN.pkt`
 
@@ -845,7 +843,7 @@ Preuve APRES
 
 Les preuves avant/après seront ajoutées après réalisation des incidents.
 
-![EN COURS](https://img.shields.io/badge/%C3%A9tat-EN%20COURS-lightgrey)
+![EN COURS](https://img.shields.io/badge/%C3%89tat-EN%20COURS-lightgrey)
 
 ---
 
@@ -962,7 +960,7 @@ Les rapports détaillés du projet sont disponibles ci-dessous.
 
 Ce rapport présente la mise en place et la validation de la partie réseau du projet.
 
-[![Télécharger le rapport Packet Tracer](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Rapport%20Packet%20Tracer-blue?logo=cisco)](rapports/01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf?raw=1)
+[![Télécharger le rapport Packet Tracer](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Rapport%20Packet%20Tracer-blue?logo=cisco)](https://github.com/Ptite3ulle/ESN-LAB-PERSO/raw/refs/heads/main/rapports/01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf)
 
 **Fichier :** `01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf`
 
@@ -985,7 +983,7 @@ Le rapport reprend :
 
 Ce rapport présente la mise en place et la validation de l'infrastructure systèmes sous VMware.
 
-[![Télécharger le rapport VMware](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Rapport%20VMware-blue?logo=vmware)](rapports/02_-_Benoit_CARRIC_Rapport_VMware.pdf?raw=1)
+[![Télécharger le rapport VMware](https://img.shields.io/badge/T%C3%A9l%C3%A9charger-Rapport%20VMware-blue?logo=vmware)](https://github.com/Ptite3ulle/ESN-LAB-PERSO/raw/refs/heads/main/rapports/02_-_Benoit_CARRIC_Rapport_VMware.pdf)
 
 **Fichier :** `02_-_Benoit_CARRIC_Rapport_VMware.pdf`
 

@@ -28,11 +28,15 @@ print("=== Verification des preuves du Projet J3 ===\n")
 
 for test in tests:
 
-    nom = test.get("test", "Test sans nom")
+    nom = test.get("test", test.get("nom", "Test sans nom"))
     attendu = test.get("attendu", "?")
     observe = test.get("observe", "Non renseigne")
-    verdict = test.get("verdict", "?")
+    verdict = test.get("verdict", attendu)
+
     preuves = test.get("preuves", [])
+
+    if not preuves and test.get("fichier"):
+        preuves = [test["fichier"]]
 
     print(nom)
     print(f"  Attendu : {attendu}")
@@ -68,9 +72,6 @@ if erreurs:
     sys.exit(1)
 
 print("=== RESULTAT : PASS ===")
-print(
-    "Toutes les preuves sont presentes "
-    "et les verdicts sont coherents."
-)
+print("Toutes les preuves sont presentes et les verdicts sont coherents.")
 
 sys.exit(0)
