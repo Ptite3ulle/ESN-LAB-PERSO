@@ -1,6 +1,6 @@
 ﻿# Cisco Packet Tracer
 
-[← FILE01 et droits](04-file01-droits.md) | [Accueil](../README.md) | [Sauvegarde →](06-sauvegarde.md)
+[← FILE01 et droits](04-file01-droits.md) | [Accueil](../README.md) | [Sauvegarde →](06-sauvegarde-restauration.md)
 
 ---
 
@@ -155,4 +155,4 @@ Le fichier permet de consulter directement :
 
 ---
 
-[← FILE01 et droits](04-file01-droits.md) | [Accueil](../README.md) | [Sauvegarde →](06-sauvegarde.md)
+[← FILE01 et droits](04-file01-droits.md) | [Accueil](../README.md) | [Sauvegarde →](06-sauvegarde-restauration.md)

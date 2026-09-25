@@ -1,6 +1,6 @@
-﻿# Recette finale et validation automatique
+﻿# Recette finale et validation des preuves
 
-[← Incidents](07-incidents.md) | [Accueil](../README.md) | [Restitution →](09-restitution.md)
+[← Incidents](07-incidents/README.md) | [Accueil](../README.md) | [Restitution →](09-restitution.md)
 
 ---
 
@@ -117,4 +117,4 @@ Le badge affiché en haut du README indique le résultat du dernier contrôle au
 
 ---
 
-[← Incidents](07-incidents.md) | [Accueil](../README.md) | [Restitution →](09-restitution.md)
+[← Incidents](07-incidents/README.md) | [Accueil](../README.md) | [Restitution →](09-restitution.md)

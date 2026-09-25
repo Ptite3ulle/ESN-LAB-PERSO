@@ -1,6 +1,6 @@
 ﻿# Sauvegarde et restauration
 
-[← Packet Tracer](05-packet-tracer.md) | [Accueil](../README.md) | [Incidents →](07-incidents.md)
+[← Packet Tracer](05-packet-tracer.md) | [Accueil](../README.md) | [Incidents →](07-incidents/README.md)
 
 ---
 
@@ -179,4 +179,4 @@ est validé.
 
 ---
 
-[← Packet Tracer](05-packet-tracer.md) | [Accueil](../README.md) | [Incidents →](07-incidents.md)
+[← Packet Tracer](05-packet-tracer.md) | [Accueil](../README.md) | [Incidents →](07-incidents/README.md)

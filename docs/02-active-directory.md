@@ -1,6 +1,6 @@
 ﻿# Active Directory et AGDLP
 
-[← Architecture](01-architecture.md) | [Accueil](../README.md) | [DNS, DHCP et GPO →](03-dns-dhcp-gpo.md)
+[← Architecture](01-architecture-baseline.md) | [Accueil](../README.md) | [DNS, DHCP et GPO →](03-dns-dhcp-gpo.md)
 
 ---
 
@@ -77,4 +77,4 @@ les droits ne sont pas attribués directement à l'utilisateur. Ils sont gérés
 
 ---
 
-[← Architecture](01-architecture.md) | [Accueil](../README.md) | [DNS, DHCP et GPO →](03-dns-dhcp-gpo.md)
+[← Architecture](01-architecture-baseline.md) | [Accueil](../README.md) | [DNS, DHCP et GPO →](03-dns-dhcp-gpo.md)

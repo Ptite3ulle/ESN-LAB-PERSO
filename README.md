@@ -19,21 +19,37 @@ Projet intégrateur Systèmes & Réseaux réalisé dans le cadre du Bootcamp SR.
 
 **Observer → Construire → Intégrer → Diagnostiquer → Prouver → Livrer**
 
+Le dépôt rassemble la maquette, les configurations, les contrôles, les preuves avant/après, la sauvegarde, les incidents et la recette finale.
+
 ---
 
-# Documentation
+# Accès rapide
 
 | Thème | Contenu |
 |---|---|
-| [01 - Architecture](docs/01-architecture.md) | VMware, adressage, baseline et snapshots |
-| [02 - Active Directory](docs/02-active-directory.md) | OU, utilisateurs, groupes et AGDLP |
-| [03 - DNS, DHCP et GPO](docs/03-dns-dhcp-gpo.md) | DNS, DHCP, domaine CLIENT01 et GPO J2-Test |
-| [04 - FILE01 et droits](docs/04-file01-droits.md) | SMB, NTFS, Alice PASS et Bob DENY |
-| [05 - Packet Tracer](docs/05-packet-tracer.md) | VLAN, trunks, R1 et routage inter-VLAN |
-| [06 - Sauvegarde](docs/06-sauvegarde.md) | WBAdmin, suppression, restauration et hash |
-| [07 - Incidents](docs/07-incidents.md) | DNS, GPO, inter-VLAN, DHCP et boot |
-| [08 - Recette et validation](docs/08-recette-validation.md) | recette finale, JSON, Python et GitHub Actions |
-| [09 - Restitution](docs/09-restitution.md) | restitution 90 secondes |
+| [Architecture et baseline](docs/01-architecture-baseline.md) | VMware, adressage, ressources, snapshots et état de référence |
+| [Active Directory](docs/02-active-directory.md) | OU, utilisateurs, groupes et AGDLP |
+| [DNS, DHCP et GPO](docs/03-dns-dhcp-gpo.md) | services Windows, domaine CLIENT01 et GPO J2-Test |
+| [FILE01 et droits](docs/04-file01-droits.md) | SMB, NTFS, Alice PASS et Bob DENY |
+| [Packet Tracer](docs/05-packet-tracer.md) | VLAN 10/20, trunks, R1 et routage inter-VLAN |
+| [Sauvegarde et restauration](docs/06-sauvegarde-restauration.md) | WBAdmin, suppression, restauration et contrôle du hash |
+| [Incidents et diagnostic](docs/07-incidents/README.md) | DNS, GPO, inter-VLAN, DHCP et boot |
+| [Recette et validation](docs/08-recette-validation.md) | PASS/DENY, JSON, Python et GitHub Actions |
+| [Restitution 90 s](docs/09-restitution.md) | trame finale et limite du test |
+
+---
+
+# Livrables du projet
+
+| Attendu | Où le trouver |
+|---|---|
+| Topologie et plan d'adressage | [Architecture](docs/01-architecture-baseline.md) et [Packet Tracer](docs/05-packet-tracer.md) |
+| Baseline matériel / VM / systèmes / réseau | [Architecture et baseline](docs/01-architecture-baseline.md) |
+| Recette finale PASS / DENY | [Recette et validation](docs/08-recette-validation.md) |
+| Preuves avant / après | [Incidents](docs/07-incidents/README.md) |
+| Sauvegarde / restauration / comparaison | [Sauvegarde](docs/06-sauvegarde-restauration.md) |
+| `evidence/`, `evidence.json`, `check_evidence.py` | dépôt et [validation](docs/08-recette-validation.md) |
+| Restitution 90 secondes | [Restitution](docs/09-restitution.md) |
 
 ---
 
@@ -41,11 +57,12 @@ Projet intégrateur Systèmes & Réseaux réalisé dans le cadre du Bootcamp SR.
 
 | Contrôle | Résultat |
 |---|---|
-| Infrastructure VMware | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Active Directory / DNS / DHCP | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| GPO / SMB / NTFS / AGDLP | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Boot / VM | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| DNS / SRV | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| DHCP | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| GPO | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
 | Alice vers Compta | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Bob vers Compta | ![DENY](https://img.shields.io/badge/DENY-brightgreen) |
+| Bob vers Compta | ![DENY](https://img.shields.io/badge/DENY-attendu-brightgreen) |
 | Routage inter-VLAN | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
 | Sauvegarde / restauration | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
 | Incidents contrôlés | ![PASS](https://img.shields.io/badge/5%2F5-PASS-brightgreen) |

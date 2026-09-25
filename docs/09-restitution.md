@@ -4,41 +4,40 @@
 
 ---
 
-## Trame
+## Trame attendue
 
 ```text
 Problème
    |
    v
-Diagnostic
+Action / correction
    |
    v
-Correction minimale
+Preuve
    |
    v
-Preuve avant / après
-   |
-   v
-Limite du test
+Limite
 ```
 
-## Proposition
+## Proposition de restitution
 
-L'infrastructure du Projet J3 repose sur deux environnements complémentaires : VMware pour les services Windows et Packet Tracer pour la partie réseau.
+Le Projet J3 consiste à remettre en état et valider une petite infrastructure systèmes et réseaux.
 
-La maquette VMware comprend pfSense, DC01, FILE01 et CLIENT01 dans le domaine `esnlab.local`. DC01 fournit Active Directory, DNS et DHCP. FILE01 héberge les partages avec une gestion des droits basée sur la méthode AGDLP.
+La partie VMware comprend pfSense, DC01, FILE01 et CLIENT01 dans le domaine `esnlab.local`. DC01 fournit Active Directory, DNS et DHCP. FILE01 héberge les partages SMB avec une gestion des droits basée sur AGDLP.
 
-La partie réseau utilise deux VLAN et un routage inter-VLAN avec R1.
+La partie Packet Tracer utilise deux VLAN, des trunks 802.1Q et un routage inter-VLAN assuré par R1.
 
-Après validation de l'état initial, cinq incidents contrôlés ont été reproduits : DNS, GPO, inter-VLAN, DHCP et mauvais média de démarrage.
+Après validation de la baseline, cinq incidents contrôlés ont été reproduits : DNS, GPO, inter-VLAN, DHCP et mauvais média de démarrage. Pour chacun, le symptôme a été observé, la première couche en défaut identifiée, une correction minimale appliquée, puis le même test a été relancé.
 
-Pour chaque incident, la première couche en défaut a été identifiée, une correction minimale a été appliquée puis le même contrôle a été relancé.
+Une sauvegarde Windows de `C:\TEST_BACKUP` a également été réalisée vers `\\FILE01\Backups$`. Le fichier a été supprimé puis restauré avec le même hash SHA256.
 
-Une sauvegarde de données de DC01 vers FILE01 a également été réalisée avec Windows Server Backup. Le fichier test a été supprimé puis restauré avec le même hash SHA256.
+Les résultats finaux sont PASS pour les services, le réseau, la sauvegarde et les incidents. Le DENY de Bob vers le partage Compta est volontaire et confirme le fonctionnement des permissions.
 
-Les preuves sont conservées dans le dépôt et contrôlées automatiquement avec `evidence.json` et `check_evidence.py`.
+Les preuves sont versionnées dans Git et contrôlées avec `evidence.json` et `check_evidence.py`.
 
-![Résultat PASS](https://img.shields.io/badge/Projet-VALID%C3%89-brightgreen)
+## Limite principale
+
+La sauvegarde est stockée sur FILE01 dans le même laboratoire VMware. Elle valide la restauration logique, mais ne protège pas contre la perte complète de l'hôte VMware ou du stockage hébergeant les deux VM.
 
 ---
 
