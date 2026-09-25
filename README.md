@@ -54,12 +54,12 @@ Ce dépôt documente la remise en état, l'intégration, le diagnostic et la pre
 
 | Test | Attendu | Résultat |
 |---|---:|---:|
-| Boot / état des VM | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| DNS domaine / SRV | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Bail DHCP cohérent | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Routage inter-VLAN | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Alice → `\\FILE01\Compta` | PASS | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Bob → `\\FILE01\Compta` | DENY | ![DENY](https://img.shields.io/badge/DENY-attendu-brightgreen) |
+| Boot / état des VM | PASS | [![PASS](https://img.shields.io/badge/PASS-brightgreen)](evidence/VMware/01_VMware_Lab.png) |
+| DNS domaine / SRV | PASS | [![PASS](https://img.shields.io/badge/PASS-brightgreen)](evidence/VMware/09_DC01_DNS_SRV.png) |
+| Bail DHCP cohérent | PASS | [![PASS](https://img.shields.io/badge/PASS-brightgreen)](evidence/VMware/13_CLIENT01_DHCP.png) |
+| Routage inter-VLAN | PASS | [![PASS](https://img.shields.io/badge/PASS-brightgreen)](evidence/PacketTracer/04%20-%20CTRL%20-%20PC%20CLIENT%20-%20PING.png) |
+| Alice → `\\FILE01\Compta` | PASS | [![PASS](https://img.shields.io/badge/PASS-brightgreen)](evidence/VMware/22_Alice_PASS.png) |
+| Bob → `\\FILE01\Compta` | DENY | [![DENY](https://img.shields.io/badge/DENY-attendu-brightgreen)](evidence/VMware/23_Bob_DENY.png) |
 
 > [!NOTE]
 > Le DENY de Bob est un résultat attendu : il prouve que les permissions sont correctement appliquées.
@@ -99,6 +99,7 @@ Toutes les preuves sont presentes et les verdicts sont coherents.
 **Benoît CARRIC - B3 SRC 2026-2027 - Sup de Vinci**
 
 </div>
+
 
 
 
