@@ -773,49 +773,190 @@ Le fichier permet de consulter directement :
 
 ---
 
-# 12. Sauvegarde et retour arrière
+# 12. Sauvegarde et restauration
 
-Les snapshots VMware servent actuellement de points de retour rapides.
+Les snapshots VMware permettent un retour arrière rapide, mais ils ne remplacent pas une sauvegarde indépendante.
 
-Ils ne remplacent pas une sauvegarde indépendante.
+Pour compléter le mécanisme de rollback, une sauvegarde Windows a été mise en place depuis `DC01` vers un partage réseau hébergé sur `FILE01`.
 
-Une solution de sauvegarde Windows sera mise en place séparément.
-
-L'objectif sera de vérifier :
+Partage utilisé :
 
 ```text
-Etat initial
-     |
-     v
-Sauvegarde
-     |
-     v
-Modification / suppression
-     |
-     v
-Restauration
-     |
-     v
-Contrôle du résultat
+\\FILE01\Backups$
 ```
 
-Aucun résultat PASS ne sera déclaré avant un véritable test de restauration.
+---
 
-![EN COURS](https://img.shields.io/badge/%C3%89tat-EN%20COURS-lightgrey)
+## 12.1 Préparation de la sauvegarde
+
+Windows Server Backup a été installé sur `DC01`.
+
+<p align="center">
+  <img src="evidence/Sauvegarde/35_DC01_Windows_Server_Backup_Installe.png" alt="Windows Server Backup installé" width="850">
+</p>
+
+Un dossier de test a ensuite été créé sur `DC01` :
+
+```text
+C:\TEST_BACKUP
+```
+
+avec le fichier :
+
+```text
+preuve.txt
+```
+
+<p align="center">
+  <img src="evidence/Sauvegarde/36_DC01_Repertoire_TEST_BACKUP.png" alt="Répertoire de test avant sauvegarde" width="850">
+</p>
+
+Contenu du fichier :
+
+```text
+PREUVE SAUVEGARDE PROJET J3
+```
+
+Le hash SHA256 du fichier est relevé avant sauvegarde afin de pouvoir vérifier son intégrité après restauration.
+
+<p align="center">
+  <img src="evidence/Sauvegarde/38_DC01_Fichier_Hash_Avant_Sauvegarde.png" alt="Hash avant sauvegarde" width="850">
+</p>
+
+---
+
+## 12.2 Sauvegarde vers FILE01
+
+Commande utilisée :
+
+```powershell
+wbadmin start backup -backupTarget:\\FILE01\Backups$ -include:C:\TEST_BACKUP -vssCopy -quiet
+```
+
+<p align="center">
+  <img src="evidence/Sauvegarde/39_DC01_Sauvegarde_WBAdmin_PASS.png" alt="Sauvegarde WBAdmin réussie" width="850">
+</p>
+
+**Lecture de la capture :**
+
+- la sauvegarde est lancée vers `\\FILE01\Backups$`
+- le dossier `C:\TEST_BACKUP` est inclus
+- l'opération se termine correctement
+
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
+
+---
+
+## 12.3 Suppression du fichier test
+
+Après sauvegarde, le fichier est supprimé volontairement.
+
+Commandes utilisées :
+
+```powershell
+Remove-Item "C:\TEST_BACKUP\preuve.txt"
+Test-Path "C:\TEST_BACKUP\preuve.txt"
+```
+
+<p align="center">
+  <img src="evidence/Sauvegarde/40_DC01_Fichier_Supprime.png" alt="Fichier supprimé avant restauration" width="850">
+</p>
+
+Le résultat :
+
+```text
+False
+```
+
+confirme que le fichier n'existe plus sur `DC01`.
+
+---
+
+## 12.4 Identification de la sauvegarde
+
+La version disponible est contrôlée avec :
+
+```powershell
+wbadmin get versions -backupTarget:\\FILE01\Backups$
+```
+
+<p align="center">
+  <img src="evidence/Sauvegarde/41_DC01_WBAdmin_Version_Sauvegarde.png" alt="Version de sauvegarde WBAdmin" width="850">
+</p>
+
+Le contenu de la sauvegarde est ensuite vérifié avec :
+
+```powershell
+wbadmin get items -version:09/25/2026-20:17 -backupTarget:\\FILE01\Backups$ -machine:DC01
+```
+
+<p align="center">
+  <img src="evidence/Sauvegarde/42_DC01_WBAdmin_Contenu_Sauvegarde.png" alt="Contenu de la sauvegarde WBAdmin" width="850">
+</p>
+
+---
+
+## 12.5 Restauration
+
+Commande utilisée :
+
+```powershell
+wbadmin start recovery -version:09/25/2026-20:17 -itemType:File -items:C:\TEST_BACKUP -backupTarget:\\FILE01\Backups$ -machine:DC01 -recursive -quiet
+```
+
+Après restauration :
+
+```powershell
+Get-Content "C:\TEST_BACKUP\preuve.txt"
+Get-FileHash "C:\TEST_BACKUP\preuve.txt"
+```
+
+<p align="center">
+  <img src="evidence/Sauvegarde/43_DC01_Restauration_PASS.png" alt="Restauration réussie" width="850">
+</p>
+
+**Lecture de la capture :**
+
+- `preuve.txt` est restauré
+- son contenu est retrouvé
+- son hash SHA256 est identique à celui relevé avant sauvegarde
+
+**Conclusion :**
+
+le test complet :
+
+```text
+Sauvegarde
+   |
+   v
+Suppression
+   |
+   v
+Restauration
+   |
+   v
+Comparaison
+```
+
+est validé.
+
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
+
+> Limite du test : la sauvegarde est stockée sur FILE01 dans le même laboratoire VMware. Elle protège contre une suppression ou modification logique du fichier, mais pas contre la perte complète de l'hôte VMware ou du stockage hébergeant les deux VM.
 
 ---
 
 # 13. Incidents et diagnostic
 
-Le sujet prévoit une phase de diagnostic avec des pannes limitées et contrôlées.
+Plusieurs incidents contrôlés ont été provoqués afin de tester la méthode de diagnostic.
 
-La méthode utilisée sera :
+La démarche suivie est :
 
 ```text
 Etat sain
    |
    v
-Preuve AVANT
+Preuve avant
    |
    v
 Incident
@@ -827,27 +968,308 @@ Diagnostic
 Correction minimale
    |
    v
-Même test
+Même contrôle
    |
    v
-Preuve APRES
+Preuve après
 ```
-
-| Incident | Contrôle | État |
-|---|---|---|
-| CLIENT01 joint DC01 par IP mais pas `esnlab.local` | DNS / Resolve-DnsName | À réaliser |
-| GPO J2-Test absente | gpresult / portée GPO | À réaliser |
-| Ping inter-VLAN KO | VLAN / trunk / route | À réaliser |
-| Bail DHCP incohérent | scope / options / renouvellement | À réaliser |
-| Mauvais média de démarrage VM | boot / rollback | À réaliser |
-
-Les preuves avant/après seront ajoutées après réalisation des incidents.
-
-![EN COURS](https://img.shields.io/badge/%C3%89tat-EN%20COURS-lightgrey)
 
 ---
 
-# 14. Recette actuelle
+## 13.1 Incident DNS
+
+### État initial
+
+CLIENT01 utilise normalement :
+
+```text
+192.168.10.10
+```
+
+comme serveur DNS.
+
+<p align="center">
+  <img src="evidence/Incidents/DNS/44_CLIENT01_DNS_AVANT_Incident.png" alt="DNS avant incident" width="850">
+</p>
+
+### Incident
+
+Le DNS de CLIENT01 est volontairement remplacé par :
+
+```text
+127.0.0.1
+```
+
+Commandes :
+
+```powershell
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet0" -ServerAddresses 127.0.0.1
+Clear-DnsClientCache
+
+ping 192.168.10.10
+Resolve-DnsName esnlab.local
+```
+
+<p align="center">
+  <img src="evidence/Incidents/DNS/45_CLIENT01_Incident_DNS.png" alt="Incident DNS" width="850">
+</p>
+
+**Observation :**
+
+- DC01 reste joignable par adresse IP
+- la résolution de `esnlab.local` échoue
+
+La couche réseau fonctionne donc encore, mais la couche DNS est en défaut.
+
+### Correction
+
+```powershell
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet0" -ResetServerAddresses
+ipconfig /renew
+Clear-DnsClientCache
+```
+
+Contrôles :
+
+```powershell
+Get-DnsClientServerAddress -AddressFamily IPv4
+Resolve-DnsName esnlab.local
+nltest /dsgetdc:esnlab.local
+```
+
+<p align="center">
+  <img src="evidence/Incidents/DNS/46_CLIENT01_DNS_APRES_Correction.png" alt="DNS après correction" width="850">
+</p>
+
+**Conclusion :**
+
+le DNS `192.168.10.10` est de nouveau utilisé et la résolution fonctionne.
+
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
+
+---
+
+## 13.2 Incident GPO J2-Test
+
+### État initial
+
+Avant l'incident, `gpresult /r` montre que `J2-Test` est appliquée.
+
+<p align="center">
+  <img src="evidence/Incidents/GPO/47_CLIENT01_GPO_AVANT_Incident.png" alt="GPO avant incident" width="850">
+</p>
+
+### Incident
+
+Le lien de la GPO `J2-Test` est volontairement désactivé dans la console de gestion des stratégies de groupe.
+
+<p align="center">
+  <img src="evidence/Incidents/GPO/49_DC01_GPO_J2-Test_Lien_Desactive.png" alt="Lien GPO désactivé" width="850">
+</p>
+
+Sur CLIENT01 :
+
+```powershell
+gpupdate /force
+gpresult /r
+```
+
+<p align="center">
+  <img src="evidence/Incidents/GPO/50_CLIENT01_GPO_APRES_Incident.png" alt="GPO absente après incident" width="850">
+</p>
+
+**Observation :**
+
+`J2-Test` apparaît comme désactivée au niveau du lien et n'est plus appliquée.
+
+### Correction
+
+Le lien `J2-Test` est réactivé puis les stratégies sont actualisées.
+
+```powershell
+gpupdate /force
+gpresult /r
+```
+
+<p align="center">
+  <img src="evidence/Incidents/GPO/51_CLIENT01_GPO_APRES_Correction.png" alt="GPO après correction" width="850">
+</p>
+
+**Conclusion :**
+
+`J2-Test` est de nouveau appliquée sur CLIENT01.
+
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
+
+---
+
+## 13.3 Incident inter-VLAN
+
+### État initial
+
+Sur R1, les sous-interfaces VLAN sont actives.
+
+<p align="center">
+  <img src="evidence/Incidents/InterVLAN/52_R1_Interfaces_AVANT_Incident.png" alt="R1 avant incident" width="850">
+</p>
+
+### Incident
+
+La sous-interface du VLAN 20 est arrêtée volontairement :
+
+```text
+enable
+configure terminal
+interface GigabitEthernet0/0/0.20
+shutdown
+end
+```
+
+Le test de communication vers FILE01 échoue.
+
+<p align="center">
+  <img src="evidence/Incidents/InterVLAN/53_PacketTracer_InterVLAN_Incident.png" alt="Incident inter-VLAN" width="850">
+</p>
+
+### Correction
+
+La sous-interface est remise en service :
+
+```text
+enable
+configure terminal
+interface GigabitEthernet0/0/0.20
+no shutdown
+end
+```
+
+Puis le même test est relancé.
+
+<p align="center">
+  <img src="evidence/Incidents/InterVLAN/54_PacketTracer_InterVLAN_APRES_Correction.png" alt="Inter-VLAN après correction" width="850">
+</p>
+
+**Conclusion :**
+
+la communication inter-VLAN fonctionne de nouveau.
+
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
+
+---
+
+## 13.4 Incident DHCP
+
+### Incident
+
+L'option passerelle du scope DHCP est volontairement modifiée sur DC01 :
+
+```powershell
+Set-DhcpServerv4OptionValue -ScopeId 192.168.10.0 -Router 192.168.10.254
+```
+
+CLIENT01 renouvelle ensuite son bail :
+
+```powershell
+ipconfig /release
+ipconfig /renew
+ipconfig
+```
+
+<p align="center">
+  <img src="evidence/Incidents/DHCP/55_CLIENT01_DHCP_Incident.png" alt="Incident DHCP" width="850">
+</p>
+
+**Observation :**
+
+CLIENT01 reçoit :
+
+```text
+Passerelle par défaut : 192.168.10.254
+```
+
+au lieu de :
+
+```text
+192.168.10.1
+```
+
+### Correction
+
+Sur DC01 :
+
+```powershell
+Set-DhcpServerv4OptionValue -ScopeId 192.168.10.0 -Router 192.168.10.1
+```
+
+Sur CLIENT01 :
+
+```powershell
+ipconfig /release
+ipconfig /renew
+ipconfig
+```
+
+<p align="center">
+  <img src="evidence/Incidents/DHCP/57_CLIENT01_DHCP_APRES_Correction.png" alt="DHCP après correction" width="850">
+</p>
+
+**Conclusion :**
+
+CLIENT01 reçoit de nouveau la passerelle correcte :
+
+```text
+192.168.10.1
+```
+
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
+
+---
+
+## 13.5 Incident de démarrage
+
+### Incident
+
+CLIENT01 est volontairement démarré sur l'image ISO Windows au lieu de son disque système.
+
+<p align="center">
+  <img src="evidence/Incidents/Boot/58_CLIENT01_Incident_Mauvais_Boot.png" alt="Mauvais média de démarrage" width="850">
+</p>
+
+**Observation :**
+
+la VM démarre sur le programme d'installation Windows au lieu du système déjà installé.
+
+Aucune installation n'est lancée.
+
+### Correction
+
+Le média ISO est retiré de la chaîne de démarrage et CLIENT01 redémarre normalement sur son disque système.
+
+<p align="center">
+  <img src="evidence/Incidents/Boot/59_CLIENT01_Boot_APRES_Correction.png" alt="Boot après correction" width="850">
+</p>
+
+**Conclusion :**
+
+la VM redémarre sur son système Windows normal et retrouve le domaine `ESNLAB`.
+
+![Résultat PASS](https://img.shields.io/badge/R%C3%A9sultat-PASS-brightgreen)
+
+---
+
+## 13.6 Synthèse des incidents
+
+| Incident | Symptôme | Première couche en défaut | Correction | Résultat |
+|---|---|---|---|---|
+| DNS | IP joignable mais nom non résolu | DNS | restauration du DNS DHCP | PASS |
+| GPO | J2-Test absente | lien GPO | réactivation du lien | PASS |
+| Inter-VLAN | ping FILE01 impossible | routage / sous-interface | `no shutdown` | PASS |
+| DHCP | mauvaise passerelle reçue | option DHCP | passerelle remise à `.1` | PASS |
+| Boot | démarrage sur ISO Windows | chaîne de boot | retrait du média ISO | PASS |
+
+Les cinq incidents contrôlés ont été corrigés avec une modification minimale puis vérifiés avec un nouveau contrôle.
+
+# 14. Recette finale
 
 | Test | Attendu | Observé | Résultat |
 |---|---|---|---|
@@ -856,11 +1278,15 @@ Les preuves avant/après seront ajoutées après réalisation des incidents.
 | Bail DHCP cohérent | PASS | IP, passerelle et DNS cohérents | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
 | Routage inter-VLAN | PASS | Routes présentes et pings réussis | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
 | Alice vers Compta | PASS | Accès et écriture autorisés | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
-| Bob vers Compta | DENY | Accès refusé | ![DENY](https://img.shields.io/badge/DENY-brightgreen) |
+| Bob vers Compta | DENY | Accès refusé comme attendu | ![DENY](https://img.shields.io/badge/DENY-brightgreen) |
+| Sauvegarde / restauration | PASS | Fichier supprimé puis restauré avec le même hash | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Incident DNS | PASS | Incident reproduit puis corrigé | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Incident GPO | PASS | Incident reproduit puis corrigé | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Incident inter-VLAN | PASS | Incident reproduit puis corrigé | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Incident DHCP | PASS | Incident reproduit puis corrigé | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
+| Incident boot | PASS | Mauvais média identifié puis boot normal restauré | ![PASS](https://img.shields.io/badge/PASS-brightgreen) |
 
 Le `DENY` de Bob correspond au comportement attendu.
-
----
 
 # 15. Vérification automatique avec Python
 
@@ -1024,30 +1450,25 @@ ESN-LAB-PERSO
 |
 |-- rapports
 |   |-- 01_-_Benoit_CARRIC_Rapport_Validation_Maquette_Reseau_Packet_Tracer.pdf
-|   |-- 02_-_Benoit_CARRIC_Rapport_VMware.pdf
-|   `-- README.md
+|   `-- 02_-_Benoit_CARRIC_Rapport_VMware.pdf
 |
 `-- evidence
     |
     |-- baseline
-    |   |-- dns-before.txt
-    |   |-- ipconfig-all.txt
-    |   |-- net-adapters.txt
-    |   `-- route-print.txt
     |
     |-- PacketTracer
-    |   |-- 01 - CTRL - SW1.png
-    |   |-- 02 - CTRL - SW2.png
-    |   |-- 03 - CTRL - R1.png
-    |   |-- 04 - CTRL - PC CLIENT - PING.png
-    |   `-- README.md
     |
-    `-- VMware
-        |-- captures de validation
-        `-- README.md
+    |-- VMware
+    |
+    |-- Sauvegarde
+    |
+    `-- Incidents
+        |-- DNS
+        |-- GPO
+        |-- InterVLAN
+        |-- DHCP
+        `-- Boot
 ```
-
----
 
 # 18. Restitution
 
@@ -1079,37 +1500,33 @@ Cette partie sera finalisée après la réalisation des incidents.
 
 # État actuel du projet
 
-La partie construction et intégration est actuellement opérationnelle.
+La construction, l'intégration, la sauvegarde et les tests d'incidents sont réalisés.
 
-Les contrôles réalisés valident :
+Les contrôles valident :
 
-- les VM
-- les snapshots
+- VMware et snapshots
 - Active Directory
 - DNS
 - DHCP
 - CLIENT01 dans le domaine
 - GPO
 - FILE01
-- SMB
-- NTFS
+- SMB et NTFS
 - AGDLP
 - Alice PASS
 - Bob DENY
 - VLAN 10 et VLAN 20
 - trunks
 - routage inter-VLAN
-- tests de connectivité
-- validation Python des preuves
+- sauvegarde et restauration
+- incident DNS
+- incident GPO
+- incident inter-VLAN
+- incident DHCP
+- incident de démarrage
+- validation automatique Python
 
-Restent principalement à réaliser :
-
-- la sauvegarde et le test de restauration
-- les incidents contrôlés
-- les preuves avant/après
-- la restitution finale
-
----
+Il reste uniquement à finaliser la restitution de 90 secondes.
 
 <div align="center">
 

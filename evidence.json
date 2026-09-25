@@ -1,5 +1,5 @@
 {
-  "projet": "Projet J3 - Systemes et reseaux",
+  "projet": "Projet J3 - ESN-LAB-PERSO",
   "auteur": "Benoit CARRIC",
   "domaine": "esnlab.local",
   "tests": [
@@ -64,6 +64,72 @@
       "preuves": [
         "evidence/VMware/29_AD_Bob_Hors_Compta.png",
         "evidence/VMware/23_Bob_DENY.png"
+      ]
+    },
+    {
+      "test": "Sauvegarde et restauration DC01",
+      "attendu": "PASS",
+      "observe": "Le fichier test est sauvegarde sur FILE01, supprime puis restaure avec le meme hash SHA256",
+      "verdict": "PASS",
+      "preuves": [
+        "evidence/Sauvegarde/38_DC01_Fichier_Hash_Avant_Sauvegarde.png",
+        "evidence/Sauvegarde/39_DC01_Sauvegarde_WBAdmin_PASS.png",
+        "evidence/Sauvegarde/40_DC01_Fichier_Supprime.png",
+        "evidence/Sauvegarde/43_DC01_Restauration_PASS.png"
+      ]
+    },
+    {
+      "test": "Incident DNS",
+      "attendu": "PASS",
+      "observe": "CLIENT01 atteint DC01 par IP mais la resolution DNS echoue. Le DNS est ensuite restaure vers 192.168.10.10 et la resolution fonctionne de nouveau",
+      "verdict": "PASS",
+      "preuves": [
+        "evidence/Incidents/DNS/44_CLIENT01_DNS_AVANT_Incident.png",
+        "evidence/Incidents/DNS/45_CLIENT01_Incident_DNS.png",
+        "evidence/Incidents/DNS/46_CLIENT01_DNS_APRES_Correction.png"
+      ]
+    },
+    {
+      "test": "Incident GPO J2-Test",
+      "attendu": "PASS",
+      "observe": "Le lien de la GPO J2-Test est desactive, la GPO disparait des strategies appliquees, puis elle reapparait apres correction",
+      "verdict": "PASS",
+      "preuves": [
+        "evidence/Incidents/GPO/47_CLIENT01_GPO_AVANT_Incident.png",
+        "evidence/Incidents/GPO/49_DC01_GPO_J2-Test_Lien_Desactive.png",
+        "evidence/Incidents/GPO/50_CLIENT01_GPO_APRES_Incident.png",
+        "evidence/Incidents/GPO/51_CLIENT01_GPO_APRES_Correction.png"
+      ]
+    },
+    {
+      "test": "Incident routage inter-VLAN",
+      "attendu": "PASS",
+      "observe": "La sous-interface VLAN 20 de R1 est arretee volontairement, le ping inter-VLAN echoue puis fonctionne apres remise en service",
+      "verdict": "PASS",
+      "preuves": [
+        "evidence/Incidents/InterVLAN/52_R1_Interfaces_AVANT_Incident.png",
+        "evidence/Incidents/InterVLAN/53_PacketTracer_InterVLAN_Incident.png",
+        "evidence/Incidents/InterVLAN/54_PacketTracer_InterVLAN_APRES_Correction.png"
+      ]
+    },
+    {
+      "test": "Incident DHCP",
+      "attendu": "PASS",
+      "observe": "CLIENT01 recoit volontairement la mauvaise passerelle 192.168.10.254 puis retrouve la passerelle correcte 192.168.10.1 apres correction",
+      "verdict": "PASS",
+      "preuves": [
+        "evidence/Incidents/DHCP/55_CLIENT01_DHCP_Incident.png",
+        "evidence/Incidents/DHCP/57_CLIENT01_DHCP_APRES_Correction.png"
+      ]
+    },
+    {
+      "test": "Incident mauvais media de demarrage",
+      "attendu": "PASS",
+      "observe": "CLIENT01 demarre volontairement sur l'ISO Windows au lieu du disque systeme puis redemarre normalement apres correction",
+      "verdict": "PASS",
+      "preuves": [
+        "evidence/Incidents/Boot/58_CLIENT01_Incident_Mauvais_Boot.png",
+        "evidence/Incidents/Boot/59_CLIENT01_Boot_APRES_Correction.png"
       ]
     }
   ]
